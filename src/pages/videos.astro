@@ -1,0 +1,277 @@
+---
+import HomeSider from '@components/layout/HomeSider.astro';
+import Cover from '@components/ui/cover/Cover.astro';
+import { CONTENT_PADDING } from '@constants/layout';
+import { seoConfig } from '@constants/site-config';
+import Layout from '@layouts/Layout.astro';
+import TwoColumnLayout from '@layouts/TwoColumnLayout.astro';
+import { defaultLocale, t } from '@/i18n';
+
+interface Props {
+  locale?: string;
+}
+
+interface VideoItem {
+  src: string;
+  title?: string;
+  poster?: string;
+  aspectRatio?: string;
+}
+
+// Root pages render the default locale; `[lang]/` mirrors pass their locale in explicitly.
+const { locale = defaultLocale } = Astro.props;
+const title = `${t(locale, 'nav.videos')} | ${seoConfig.title}`;
+
+// Row 1: 2 videos with 4:3 ratio (my films — no on-card title)
+const brandFilms: VideoItem[] = [
+  { src: '/videos/brand-film-4x3.mp4', aspectRatio: 'aspect-[4/3]' },
+  { src: '/videos/brand-film-useme-4x3.mp4', aspectRatio: 'aspect-[4/3]' },
+];
+
+// Row 2: 2 videos with 16:9 ratio (short films — no on-card title)
+const wideVideos: VideoItem[] = [
+  { src: '/videos/manifesto-16x9.mp4', poster: '/img/posters/manifesto.webp', aspectRatio: 'aspect-video' },
+  { src: '/videos/profile-16x9.mp4', poster: '/img/posters/profile.webp', aspectRatio: 'aspect-video' },
+];
+
+// Row 3: 6 videos with 3:4 ratio (lyric films) - 3 columns per row (2 rows)
+const portraitVideos: VideoItem[] = [
+  { src: '/videos/01-i-know-it-hurts-3x4.mp4', aspectRatio: 'aspect-[3/4]' },
+  { src: '/videos/02-mutuko-3x4.mp4', aspectRatio: 'aspect-[3/4]' },
+  { src: '/videos/03-haan-hum-hain-3x4.mp4', aspectRatio: 'aspect-[3/4]' },
+  { src: '/videos/04-go-3x4.mp4', aspectRatio: 'aspect-[3/4]' },
+  { src: '/videos/05-love-skyline-3x4.mp4', aspectRatio: 'aspect-[3/4]' },
+  { src: '/videos/06-trust-3x4.mp4', aspectRatio: 'aspect-[3/4]' },
+];
+---
+
+<Layout locale={locale} title={title}>
+  <TwoColumnLayout>
+    <Cover slot="cover" title={t(locale, 'nav.videos')} subtitle={t(locale, 'videos.subtitle')} />
+    <HomeSider slot="sider" />
+    <div class={`bg-gradient-start shadow-box tablet:shadow-none flex flex-col overflow-hidden ${CONTENT_PADDING.standard}`}>
+      <div class="prose dark:prose-invert mx-auto">
+        <p>{t(locale, 'videos.description')}</p>
+        
+        {/* Row 1: My Films - 4:3 ratio, 2 columns */}
+        <section class="mb-12">
+          <h2 class="text-center text-xl font-semibold mb-4">My Montages</h2>
+          <div class="grid gap-6 grid-cols-2">
+            {brandFilms.map((video) => (
+              <article class="group relative bg-gradient-start rounded-xl overflow-hidden shadow-card transition-all duration-300 hover:shadow-xl hover:scale-[1.02]">
+                <div data-video-wrap class={`relative overflow-hidden ${video.aspectRatio}`}>
+                  <video
+                    src={video.src}
+                    preload="auto"
+                    class="absolute inset-0 m-0 h-full w-full cursor-pointer object-cover transition-transform duration-500 group-hover:scale-105"
+                    playsinline
+                    disablepictureinpicture
+                  />
+                  <div class="video-controls">
+                    <button type="button" class="video-playpause-btn" data-playpause aria-label="Play/Pause">
+                      <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+                      <svg class="pause-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z" /></svg>
+                    </button>
+                    <button type="button" class="video-fullscreen-btn" data-fullscreen aria-label="Fullscreen">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3" /></svg>
+                    </button>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* Row 2: Wide Videos - 16:9 ratio, 2 columns */}
+        <section class="mb-12">
+          <h2 class="text-center text-xl font-semibold mb-4">Manifesto &amp; Profile</h2>
+          <div class="grid gap-6 grid-cols-2">
+            {wideVideos.map((video) => (
+              <article class="group relative bg-gradient-start rounded-xl overflow-hidden shadow-card ring-1 ring-white/10 transition-all duration-300 hover:shadow-xl hover:scale-[1.02]">
+                <div data-video-wrap class={`relative overflow-hidden ${video.aspectRatio}`}>
+                  <video
+                    src={video.src}
+                    poster={video.poster}
+                    preload="auto"
+                    class="absolute inset-0 m-0 h-full w-full cursor-pointer object-contain transition-transform duration-500 group-hover:scale-105"
+                    playsinline
+                    disablepictureinpicture
+                  />
+                  <div class="video-controls">
+                    <button type="button" class="video-playpause-btn" data-playpause aria-label="Play/Pause">
+                      <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+                      <svg class="pause-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z" /></svg>
+                    </button>
+                    <button type="button" class="video-fullscreen-btn" data-fullscreen aria-label="Fullscreen">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3" /></svg>
+                    </button>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* Row 3: Lyric Films - 3:4 ratio, 3 columns per row */}
+        <section>
+          <h2 class="text-center text-xl font-semibold mb-4">Lyric Videos</h2>
+          <div class="grid gap-6 grid-cols-3">
+            {portraitVideos.map((video) => (
+              <article class="group relative bg-gradient-start rounded-xl overflow-hidden shadow-card transition-all duration-300 hover:shadow-xl hover:scale-[1.02]">
+                <div data-video-wrap class={`relative overflow-hidden ${video.aspectRatio}`}>
+                  <video
+                    src={video.src}
+                    preload="auto"
+                    class="absolute inset-0 m-0 h-full w-full cursor-pointer object-cover transition-transform duration-500 group-hover:scale-105"
+                    playsinline
+                    disablepictureinpicture
+                  />
+                  <div class="video-controls">
+                    <button type="button" class="video-playpause-btn" data-playpause aria-label="Play/Pause">
+                      <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+                      <svg class="pause-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z" /></svg>
+                    </button>
+                    <button type="button" class="video-fullscreen-btn" data-fullscreen aria-label="Fullscreen">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3" /></svg>
+                    </button>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      </div>
+    </div>
+  </TwoColumnLayout>
+</Layout>
+
+<style>
+  /* .prose typography adds 2rem top/bottom margins to <video>, which shift these absolutely-positioned videos down and crop them inside their overflow-hidden cards */
+  video {
+    margin: 0;
+  }
+
+  /* Custom minimal controls: play/pause bottom-left, fullscreen bottom-right. Visible when paused, on hover, or when focused. */
+  .video-controls {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 0.5rem; /* 8px edge spacing */
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+
+  [data-video-wrap]:not([data-playing='true']) .video-controls,
+  [data-video-wrap]:hover .video-controls,
+  [data-video-wrap]:focus-within .video-controls {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .video-playpause-btn,
+  .video-fullscreen-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem; /* 24px */
+    height: 1.5rem; /* 24px */
+    border-radius: 9999px;
+    border: none;
+    background: rgba(0, 0, 0, 0.5);
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.1s ease;
+  }
+
+  .video-playpause-btn:hover,
+  .video-fullscreen-btn:hover {
+    background: rgba(0, 0, 0, 0.7);
+    transform: scale(1.05);
+  }
+
+  .video-playpause-btn:focus-visible,
+  .video-fullscreen-btn:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+
+  .video-playpause-btn svg,
+  .video-fullscreen-btn svg {
+    width: 0.875rem; /* 14px */
+    height: 0.875rem; /* 14px */
+  }
+
+  .video-playpause-btn .pause-icon {
+    display: none;
+  }
+
+  [data-playing='true'] .video-playpause-btn .play-icon {
+    display: none;
+  }
+
+  [data-playing='true'] .video-playpause-btn .pause-icon {
+    display: block;
+  }
+
+  /* In fullscreen, show the whole frame at the video's own ratio (letterboxed, never cropped) */
+  video:fullscreen {
+    object-fit: contain !important;
+    background: #000;
+  }
+</style>
+
+<script>
+  function initCustomVideoControls() {
+    document.querySelectorAll<HTMLElement>('[data-video-wrap]').forEach((wrap) => {
+      if (wrap.dataset.controlsReady) return;
+      wrap.dataset.controlsReady = 'true';
+      const video = wrap.querySelector<HTMLVideoElement>('video');
+      const ppBtn = wrap.querySelector<HTMLButtonElement>('[data-playpause]');
+      const fsBtn = wrap.querySelector<HTMLButtonElement>('[data-fullscreen]');
+      const controls = wrap.querySelector<HTMLElement>('.video-controls');
+      if (!video) return;
+
+      const sync = () => {
+        wrap.dataset.playing = String(!video.paused && !video.ended);
+      };
+
+      const togglePlay = () => {
+        if (video.paused) void video.play().catch(() => {});
+        else video.pause();
+      };
+
+      video.addEventListener('click', togglePlay);
+      ppBtn?.addEventListener('click', (event) => {
+        event.stopPropagation();
+        togglePlay();
+      });
+      video.addEventListener('play', sync);
+      video.addEventListener('pause', sync);
+      video.addEventListener('ended', sync);
+      video.addEventListener('loadedmetadata', sync);
+
+      controls?.addEventListener('click', (event) => event.stopPropagation());
+
+      fsBtn?.addEventListener('click', (event) => {
+        event.stopPropagation();
+        const v = video as HTMLVideoElement & { webkitEnterFullscreen?: () => void };
+        if (document.fullscreenElement) {
+          void document.exitFullscreen().catch(() => {});
+        } else if (v.requestFullscreen) {
+          v.requestFullscreen().catch(() => {});
+        } else {
+          v.webkitEnterFullscreen?.();
+        }
+      });
+
+      sync();
+    });
+  }
+
+  initCustomVideoControls();
+  document.addEventListener('astro:page-load', initCustomVideoControls);
+</script>

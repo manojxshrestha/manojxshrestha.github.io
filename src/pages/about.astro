@@ -1,0 +1,175 @@
+---
+import Carousel from '@components/about/Carousel.astro';
+import CertMarquee from '@components/about/CertMarquee.astro';
+import ExperienceTimeline from '@components/about/ExperienceTimeline.astro';
+import GithubContributions from '@components/about/GithubContributions.tsx';
+import ProfileHeader from '@components/about/ProfileHeader.astro';
+import SectionHeading from '@components/about/SectionHeading.astro';
+import SkillEvidence from '@components/about/SkillEvidence.astro';
+import TerminalIntro from '@components/about/TerminalIntro.astro';
+import HomeSider from '@components/layout/HomeSider.astro';
+import Cover from '@components/ui/cover/Cover.astro';
+import { CONTENT_PADDING } from '@constants/layout';
+import { seoConfig } from '@constants/site-config';
+import Layout from '@layouts/Layout.astro';
+import TwoColumnLayout from '@layouts/TwoColumnLayout.astro';
+import { skillEvidence } from '@lib/resume/skill-evidence';
+import type { Resume } from 'types/resume';
+import resumeData from '../data/resume.yaml';
+
+const resume = resumeData as unknown as Resume;
+const featured = resume.projects.filter((p) => p.featured);
+const chip = 'rounded-md border border-border bg-primary/10 px-2 py-0.5 text-xs text-foreground';
+
+const achievements = resume.achievements;
+const posts: { title: string; url: string; tags: string[] }[] = [];
+const skillGroups = resume.skills.map((g) => ({
+  group: g.group,
+  skills: g.items.map((s) => ({
+    name: s.name,
+    // Video & Motion page counts as evidence for the media skills group
+    evidence: skillEvidence(
+      s,
+      resume.experience,
+      [
+        ...resume.projects,
+        {
+          name: 'Video & Motion',
+          url: '/videos',
+          stack: ['Promotional Videos', 'Product Showcases', 'Advertisements', 'Social Media Content'],
+        },
+      ],
+      posts,
+      resume.certifications,
+    ),
+  })),
+}));
+const card = 'flex h-full flex-col gap-1.5 rounded-xl border border-border bg-card p-4';
+---
+
+<Layout title={`About | ${seoConfig.title}`}>
+  <TwoColumnLayout>
+    <Cover slot="cover" title="About Me" />
+    <HomeSider slot="sider" />
+    <div class={`shadow-box bg-gradient-start mx-0 flex w-full flex-col gap-10 ${CONTENT_PADDING.standard}`} data-pagefind-body>
+      <ProfileHeader resume={resume} />
+
+      <TerminalIntro />
+
+      <section class="flex flex-col gap-4">
+        <SectionHeading title="Experience" />
+        <ExperienceTimeline items={resume.experience} />
+      </section>
+
+      <section class="flex flex-col gap-4">
+        <SectionHeading title="Education" />
+        <ul class="flex flex-col gap-3">
+          {
+            resume.education.map((e) => (
+              <li class="flex flex-col gap-1 rounded-xl border border-border bg-card p-4">
+                <span class="font-bold text-foreground">{e.degree}</span>
+                <span class="text-sm text-foreground">{e.school}</span>
+                <span class="text-xs text-muted-foreground">
+                  {e.when} · {e.place}
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section class="flex flex-col gap-4">
+        <SectionHeading title="Selected projects" />
+        <ul class="grid grid-cols-2 gap-3 md:grid-cols-1">
+          {
+            featured.map((p) => (
+              <li class="flex flex-col gap-2 rounded-xl border border-border bg-card p-4">
+                <a href={p.url} class="font-bold text-primary hover:underline">
+                  {p.name}
+                </a>
+                <p class="text-xs leading-relaxed text-pretty text-foreground">{p.summary}</p>
+                <p class="flex-1 text-xs leading-relaxed text-pretty text-muted-foreground">{p.impact}</p>
+                <ul class="flex flex-wrap gap-1.5">
+                  {p.stack.map((s) => (
+                    <li class={chip}>{s}</li>
+                  ))}
+                </ul>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section class="flex flex-col gap-4">
+        <SectionHeading title="Skills & Tools" />
+        <SkillEvidence groups={skillGroups} />
+      </section>
+
+      <section class="flex flex-col gap-4">
+        <SectionHeading title="Achievements" />
+        <Carousel label="Achievements and community">
+          {
+            achievements.map((a) => (
+              <li class={card}>
+                <span class="text-xl font-bold text-primary">{a.rank}</span>
+                <span class="text-sm text-foreground">
+                  {a.href ? <a href={a.href} class="hover:text-primary hover:underline">{a.event}</a> : a.event}
+                  {a.year && <span class="text-muted-foreground"> {a.year}</span>}
+                </span>
+                {a.note && <span class="text-xs text-muted-foreground">{a.note}</span>}
+              </li>
+            ))
+          }
+          {
+            resume.community.map((c) => (
+              <li class={card}>
+                <span class="text-xl font-bold text-primary">{c.role}</span>
+                <span class="text-sm text-foreground">
+                  {c.href ? <a href={c.href} class="hover:text-primary hover:underline">{c.org}</a> : c.org}
+                </span>
+                <span class="text-xs leading-relaxed text-pretty text-muted-foreground">{c.detail}</span>
+              </li>
+            ))
+          }
+        </Carousel>
+      </section>
+
+      <section class="flex flex-col gap-4">
+        <SectionHeading title="Training & Preparation" />
+        <CertMarquee label="Training & Preparation" count={resume.certifications.length}>
+          {
+            resume.certifications.map((c) => (
+              <li class={card}>
+                {c.image && (
+                  <button type="button" data-zoom class="cert-zoom-btn mb-1" aria-label={`Enlarge ${c.issuer} ${c.title} certificate`}>
+                    <img
+                      src={c.image}
+                      alt={`${c.issuer} ${c.title} certificate`}
+                      loading="lazy"
+                      decoding="async"
+                      class="aspect-[4/3] w-full rounded-md border border-border object-cover object-top"
+                    />
+                  </button>
+                )}
+                <span class="text-xs text-muted-foreground">{c.issuer}</span>
+                <span class="text-sm font-bold text-foreground">{c.title}</span>
+                {c.year && <span class="text-xs text-muted-foreground">{c.year}</span>}
+                {c.note && <span class="text-xs text-muted-foreground">{c.note}</span>}
+                {c.verify && (
+                  <a href={c.verify} class="mt-auto text-xs text-primary hover:underline">
+                    Verify
+                  </a>
+                )}
+              </li>
+            ))
+          }
+        </CertMarquee>
+      </section>
+
+      <section class="flex flex-col gap-2">
+        <SectionHeading title="Commits" />
+        <GithubContributions client:visible username="manojxshrestha" />
+      </section>
+    </div>
+  </TwoColumnLayout>
+</Layout>

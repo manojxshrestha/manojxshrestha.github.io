@@ -1,0 +1,187 @@
+# Single source for /about and /resume. Phone is shown on /resume only.
+name: Manoj Shrestha
+headline: Junior Penetration Tester · Security Researcher · Developer · Video Editor
+tagline: Hands-on experience in Web Application, Network, and Active Directory Security Assessments, with additional expertise in Promotional Video Editing and Motion Graphics.
+availability: Open to remote, hybrid or on-site roles
+location: Kathmandu, Nepal
+phone: '+977-9823697386'
+pdf: /resume.pdf
+
+links:
+  - { label: Email, href: 'mailto:manojxshrestha@gmail.com', icon: 'ri:mail-line', text: manojxshrestha@gmail.com }
+  - { label: GitHub, href: 'https://github.com/manojxshrestha', icon: 'ri:github-line', text: github.com/manojxshrestha }
+  - { label: LinkedIn, href: 'https://linkedin.com/in/manojxshrestha', icon: 'ri:linkedin-box-line', text: linkedin.com/in/manojxshrestha }
+  - { label: Playbook, href: 'https://manojxshrestha.gitbook.io/playbook', icon: 'ri:book-open-line', text: manojxshrestha.gitbook.io/playbook }
+  - { label: Medium, href: 'https://medium.com/@manojxshrestha', icon: 'ri:medium-line', text: medium.com/@manojxshrestha }
+
+summary: >-
+  Junior Penetration Tester with hands-on experience in web application, network, and Active Directory security assessments. 
+  Combines manual testing with offensive security automation, including developing OpenSwarm, an MCP-powered multi-agent 
+  security-testing framework, and SwarmRecon, a 15-step automated reconnaissance pipeline. Maintains a public security 
+  playbook featuring penetration-testing methodologies, vulnerability research, and documented hands-on exercises.
+
+highlights:
+  - { text: 'Solved 70+ OffSec Proving Grounds machines.' }
+  - { text: "Completed HTB Academy's Certified Penetration Testing Specialist (CPTS) job-role path." }
+  - { text: "Completed HTB Academy's Certified Web Exploitation Specialist (CWES) job-role path." }
+
+education:
+  - school: Saraswoti Multiple Campus
+    degree: Bachelor of Business Studies
+    place: Thamel, Kathmandu, Nepal
+    when: May 2024 – August 2028
+
+experience:
+  - role: Jr Penetration Tester — DigitalDefence (ESC Technologies Pvt. Ltd.)
+    org: ''
+    place: Kathmandu, Nepal
+    when: December 2024 – June 2025
+    stack: [Burp Suite, Nmap, Wireshark, Metasploit, SQLmap, BloodHound, NetExec, Impacket, Mimikatz]
+    short: Performed web application and network penetration tests identifying OWASP Top 10 vulnerabilities and security misconfigurations.
+    points:
+      - Performed web application and network penetration tests identifying OWASP Top 10 vulnerabilities and security misconfigurations.
+      - Delivered detailed reports with remediation guidance and risk-based findings.
+      - Developed automation scripts and internal tools that reduced recurring assessment setup time.
+  - role: Web Developer (Security-Focused) — SecureOps (Samari IT Solution Pvt. Ltd.)
+    org: ''
+    place: Kathmandu, Nepal
+    when: November 2025 – August 2026
+    stack: [React, Tailwind CSS, Supabase, Cloudflare, CCTV, Networking]
+    short: Built and maintained web applications for internal IT operations, including client management systems and integrations with surveillance and CCTV infrastructure.
+    points:
+      - Built and maintained web applications for internal IT operations, including client management systems and integrations with surveillance and CCTV infrastructure.
+      - Developed a full-stack e-commerce platform for security hardware (CCTV, NVRs, networking equipment) using React, Tailwind CSS, Supabase, and Cloudflare, with a focus on secure architecture and scalable backend design.
+      - Gained practical exposure to physical-to-digital attack surfaces through CCTV and networking infrastructure work.
+
+projects:
+  - name: OpenSwarm
+    url: https://github.com/manojxshrestha/openswarm
+    stack: [Python, MCP, LLM, SQLite, Graph, OWASP WSTG]
+    featured: true
+    summary: 'An LLM-agnostic, MCP-powered autonomous security-testing system with specialized agents, evidence-driven execution, persistent engagement intelligence, and human-controlled security boundaries.'
+  - name: SwarmRecon
+    url: https://github.com/manojxshrestha/swarmrecon
+    stack: [Python, Bash, Go, CT Logs, DNS, Port Scanning]
+    featured: true
+    summary: 'Automated 15-step web reconnaissance toolkit integrating 20+ security tools into a single streamlined workflow.'
+  - name: Astra
+    url: https://github.com/manojxshrestha/Astra
+    stack: [Python, Bash, Go, OSINT, Cryptography, Binary Exploitation]
+    featured: true
+    summary: 'Modular 9-phase penetration-testing framework covering reconnaissance through post-exploitation, with dedicated OSINT, cryptography, and binary exploitation suites. Integrates established security tools into a unified workflow, with automated installation, dependency detection, and cross-platform support.'
+  - name: VulneraLabs
+    url: https://github.com/manojxshrestha/VulneraLabs
+    stack: [Vagrant, Linux, Windows, Privilege Escalation]
+    featured: true
+    summary: OSCP-style penetration testing lab environment built with Vagrant for reproducible, isolated exploitation practice.
+  - name: buildLLM
+    url: https://github.com/manojxshrestha/buildLLM
+    stack: [Python, QLoRA, Dataset Engineering, LLM Fine-tuning]
+    featured: true
+    summary: 'Built a 3,500-row cybersecurity instruction dataset from 10 sources (HackerOne reports, NVD CVEs, Exploit-DB, curated notes) for QLoRA fine-tuning of a security-focused LLM.'
+  - name: SwarmRoute
+    url: https://github.com/manojxshrestha/SwarmRoute
+    stack: [FastAPI, Python, Multi-key Rotation, Failover]
+    featured: true
+    summary: Local FastAPI gateway for AI coding agents with automatic multi-key rotation and failover.
+
+skills:
+  - group: Offensive Security
+    items:
+      - { name: Web Application Penetration Testing (OWASP Top 10), aliases: [OWASP Top 10, Web App Security, Pentesting] }
+      - { name: Network Penetration Testing }
+      - { name: Active Directory Penetration Testing, aliases: [AD, Kerberoasting, ACL Abuse, ADCS, RBCD] }
+      - { name: OSINT Reconnaissance }
+      - { name: Bug Bounty }
+  - group: Security Tools
+    items:
+      - { name: Burp Suite }
+      - { name: Nmap }
+      - { name: Wireshark }
+      - { name: Metasploit }
+      - { name: SQLmap }
+      - { name: BloodHound }
+      - { name: SharpHound }
+      - { name: NetExec }
+      - { name: Impacket }
+      - { name: Mimikatz }
+      - { name: LaZagne }
+      - { name: CrackMapExec }
+      - { name: Responder }
+      - { name: Inveigh }
+      - { name: Hashcat }
+      - { name: Hydra }
+      - { name: Kerbrute }
+      - { name: Evil-WinRM }
+      - { name: LinPEAS }
+      - { name: winPEAS }
+      - { name: PowerView }
+      - { name: Ligolo-ng }
+      - { name: Proxychains }
+      - { name: Netcat }
+  - group: Programming & Scripting
+    note: applied for automation, tooling, and exploit scripting
+    items:
+      - { name: Python }
+      - { name: Bash }
+      - { name: JavaScript }
+      - { name: C }
+  - group: Security Engineering & Automation
+    items:
+      - { name: MCP server architecture }
+      - { name: multi-agent orchestration }
+      - { name: agentic workflow design }
+      - { name: automated reconnaissance engineering }
+      - { name: security tooling architecture }
+      - { name: LLM integration }
+      - { name: QLoRA dataset engineering }
+  - group: Development Technologies
+    note: used to build applied security tooling and internal web applications
+    items:
+      - { name: FastAPI }
+      - { name: React }
+      - { name: Node.js }
+      - { name: Tailwind CSS }
+      - { name: Supabase }
+      - { name: Cloudflare }
+  - group: Media & Content Creation
+    items:
+      - { name: Promotional Videos }
+      - { name: Product Showcases }
+      - { name: Advertisements }
+      - { name: Social Media Content }
+  - group: Security Methodologies
+    items:
+      - { name: OWASP WSTG }
+      - { name: OWASP Top 10 }
+      - { name: MITRE ATT&CK }
+      - { name: Penetration Testing }
+      - { name: Vulnerability Assessment }
+      - { name: Active Directory Security Assessment }
+
+certifications:
+  - { title: OffSec Proving Grounds Practice, issuer: OffSec, status: completed, note: 'Solved 70+ Windows and Linux machines, focusing on privilege escalation, Active Directory, and post-exploitation.', bullet: 'OffSec Proving Grounds: Solved 70+ Windows and Linux machines, focusing on privilege escalation, Active Directory, and post-exploitation.' }
+  - { title: Penetration Tester (CPTS) Job-Role Path, issuer: Hack The Box Academy, status: completed, bullet: 'Hack The Box Academy: Completed the Penetration Tester (CPTS) and Web Penetration Tester (CWES) job-role paths.' }
+  - { title: Web Penetration Tester (CWES) Job-Role Path, issuer: Hack The Box Academy, status: completed, bullet: '' }
+  - { title: PNPT Preparation, issuer: TCM Security, note: 'In progress', status: preparation }
+  - { title: eCPPTv3 Preparation, issuer: eLearnSecurity, note: 'In progress', status: preparation }
+  - { title: OSCP Preparation, issuer: OffSec, note: 'In progress', status: preparation }
+
+playbook:
+  url: 'https://manojxshrestha.gitbook.io/playbook'
+  points:
+    - 'Web Vulnerability Testing Checklist covering 55 vulnerability types across OWASP Top 10, API security, and framework-specific testing.'
+    - 'HTB Academy: Documented hands-on exercises and step-by-step solutions from CPTS and CWES paths.'
+    - 'Active Directory Penetration Testing: BloodHound, Kerberoasting, ACL abuse, ADCS, RBCD, and forest trust exploitation'
+    - '30-Chapter Network Security Course: ARP/DNS spoofing, MITM attacks, and Wi-Fi security testing'
+
+achievements:
+  - { rank: '70+', event: OffSec Proving Grounds Machines, href: 'https://manojxshrestha.gitbook.io/playbook/proving-grounds-writeups', note: 'Windows, Linux, Active Directory, so on' }
+  - { rank: Completed, event: HTB CPTS Path, href: 'https://manojxshrestha.gitbook.io/playbook/cpts' }
+  - { rank: Completed, event: HTB CWES Path }
+  - { rank: 'Open Sourced', event: OpenSwarm, href: 'https://github.com/manojxshrestha/openswarm', note: 'An LLM-agnostic, MCP-powered autonomous security-testing system with specialized agents, evidence-driven execution, persistent engagement intelligence, and human-controlled security boundaries.' }
+  - { rank: 'Open Sourced', event: SwarmRecon, href: 'https://github.com/manojxshrestha/swarmrecon', note: 'Automated 15-step web reconnaissance toolkit integrating 20+ security tools into a single streamlined workflow.' }
+
+community:
+  - { role: Security Playbook Author, org: manojxshrestha.gitbook.io/playbook, href: 'https://manojxshrestha.gitbook.io/playbook', detail: 'Documented CPTS, OSCP, and eCPPTv3 study notes, 70+ Proving Grounds writeups, 55+ web vulnerability types, comprehensive Active Directory penetration testing methodologies, and a 30-chapter network security course.' }
+

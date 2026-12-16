@@ -1,0 +1,489 @@
+# yaml-language-server: $schema=https://json-schema.org/draft-07/schema
+# =============================================================================
+# Site Configuration
+# =============================================================================
+# This file contains all site-specific configurations.
+# Modify this file to customize your blog.
+# After changes, restart the dev server (pnpm dev) or run pnpm build
+# =============================================================================
+# =============================================================================
+# Site Basic Information
+# =============================================================================
+site:
+  title: "MANOJ"
+  alternate: MANOJ
+  subtitle: "Penetration Tester · Web Security · Video Editor · Motion Graphics"
+  name: Manoj Shrestha
+  description: "i convert caffeine and curiosity into code!!"
+  avatar: /img/avatar.webp
+  showLogo: false
+  author: Manoj Shrestha
+  url: https://manojxshrestha.github.io
+  defaultOgImage: /img/avatar.webp
+  startYear: 2026
+  timezone: Asia/Kathmandu
+  keywords:
+    - penetration testing
+    - security research
+    - bug bounty
+    - active directory
+    - web application security
+    - offensive security
+    - automation
+    - security tooling
+  # Enable slug transliteration (converts CJK characters to pinyin/romaji)
+  # enableSlugTransliteration: true
+  # =============================================================================
+  # Internationalization (i18n)
+  # Internationalization - controls multi-language support
+  # =============================================================================
+  # defaultLocale: default locale code (no URL prefix)
+  # locales: list of supported locales
+  #   - code: locale code (BCP 47 short form, e.g. 'en', 'ja')
+  #   - label: locale display name (e.g. 'English', '日本語')
+  # -----------------------------------------------------------------------------
+i18n:
+  defaultLocale: en
+  locales:
+    - code: en
+      label: English
+# =============================================================================
+# Category Map
+# Maps category names to URL-friendly slugs
+# Example: 'Life' category URL becomes /categories/life
+# =============================================================================
+categoryMap:
+  # Primary categories
+  Notes: notes
+  Tools: tools
+  Web Security: web-security
+  Network Security: network-security
+  Active Directory: active-directory
+  Bug Bounty: bug-bounty
+  CTF: ctf
+  Automation: automation
+  Linux: linux
+  # CTF groups (from original blog posts - needed for build to pass)
+  "KPMG CTF 2026": kpmg-ctf-2026
+  "RAIT-CTF 2026 Finals": rait-ctf-2026-finals
+  "HTB Cyber Apocalypse 2026": htb-cyber-apocalypse-2026
+  Xploitathon: xploitathon
+  "BSides Mumbai 2026": bsides-mumbai-2026
+  "BSides Mumbai CTF": bsides-mumbai-ctf
+  Technovate: technovate
+  # Secondary categories (for nested paths)
+  Writeups: writeups
+  Methodology: methodology
+  # CTF groups (add as needed)
+  # RAIT-CTF 2026 Finals: rait-ctf-2026-finals
+  # Add more as needed:
+  # Reading: reading
+  # Backend: back-end
+  # Algorithms: algorithm
+  # Projects: project
+# =============================================================================
+# Featured Categories (Homepage)
+# Featured categories - category entries shown as cards on the home page
+# =============================================================================
+# Fields:
+#   link: category link path, matching an English slug in categoryMap
+#   label: category name shown on the card
+#   image: cover image path (relative to public/)
+#   description: category description shown on the card
+# -----------------------------------------------------------------------------
+featuredCategories:
+  - link: web-security
+    label: Web Security
+    image: /img/cover/Web Security.webp
+    url: https://manojxshrestha.gitbook.io/playbook/web-vulnerability-testing-checklist
+    external: true
+  - link: active-directory
+    label: Active Directory
+    image: /img/cover/Active Directory.webp
+    url: https://manojxshrestha.gitbook.io/playbook/active-directory-pentesting
+    external: true
+  - link: bug-bounty
+    label: Bug Bounty
+    image: /img/cover/Bug Bounty.webp
+    url: https://manojxshrestha.gitbook.io/playbook/bug-hunting-methodology
+    external: true
+  - link: automation
+    label: Penetration Testing
+    image: /img/cover/Penetration Testing.webp
+    url: https://manojxshrestha.gitbook.io/playbook/pentesting-methodology
+    external: true
+# =============================================================================
+# Featured Series
+# Featured series - showcases regularly updated series content (multiple series supported)
+# =============================================================================
+# Fields:
+#   slug: URL path (required), e.g. 'weekly' maps to /weekly
+#         Note: must not conflict with reserved routes, including: about, categories, tags, friends, posts, archives, api, _astro, rss.xml, sitemap.xml, robots.txt, favicon.ico, etc.
+#   categoryName: matching category name (required, must exist in categoryMap)
+#   label: short name shown in the sidebar/navigation (optional)
+#   fullName: full name shown as the series page title (optional)
+#   description: series introduction, supports multi-line Markdown (optional)
+#   cover: series page header image, relative to public/ (optional)
+#   enabled: whether the series is enabled; set false to turn it off (optional, default true)
+#   icon: navigation icon in Iconify format, e.g. 'ri:newspaper-line' (optional)
+#   highlightOnHome: highlight the latest post on the home page (optional, default true; set false to disable)
+#   links: related links (optional)
+# -----------------------------------------------------------------------------
+featuredSeries:
+  - slug: playbook
+    categoryName: Methodology
+    label: Playbook
+    fullName: Security Playbook
+    description: |
+      My public security playbook covering penetration testing methodologies,
+      vulnerability research, and documented hands-on exercises.
+    cover: /img/site_header_1920.webp
+    enabled: false
+    icon: ri:book-open-line
+    highlightOnHome: false
+    links:
+      gitbook: https://manojxshrestha.gitbook.io/playbook
+      github: https://github.com/manojxshrestha
+  - slug: projects
+    categoryName: Automation
+    label: Projects
+    fullName: Security Projects
+    description: |
+      Open-source security tools and frameworks: OpenSwarm, SwarmRecon, Astra, and more.
+    cover: /img/site_header_1920.webp
+    enabled: false
+    icon: ri:code-s-slash-line
+    highlightOnHome: false
+    links:
+      github: https://github.com/manojxshrestha
+# =============================================================================
+# Social Links
+# Social links - shown in the footer and profile area
+# =============================================================================
+# Fields:
+#   url: link address (emails need the mailto: prefix)
+#   icon: Iconify icon id, in the form "collection:icon-name"
+#         Icon search: https://icon-sets.iconify.design/ri/
+#   color: (optional) icon colour, hex format e.g. '#191717'
+# -----------------------------------------------------------------------------
+# Add a platform: copy an existing block and change the key name and field values
+# -----------------------------------------------------------------------------
+social:
+  github:
+    url: https://github.com/manojxshrestha
+    icon: ri:github-fill
+    color: '#191717'
+  linkedin:
+    url: https://linkedin.com/in/manojxshrestha
+    icon: ri:linkedin-box-fill
+    color: '#0A66C2'
+  email:
+    url: mailto:manojxshrestha@gmail.com
+    icon: ri:mail-line
+    color: '#55acd5'
+  gitbook:
+    url: https://manojxshrestha.gitbook.io/playbook
+    icon: ri:book-open-fill
+    color: '#3772FF'
+  medium:
+    url: https://medium.com/@manojxshrestha
+    icon: ri:medium-fill
+    color: '#00AB6C'
+  twitter:
+    url: https://x.com/manojxshrestha
+    icon: ri:twitter-x-fill
+    color: '#191717'
+
+# =============================================================================
+# Announcements
+# Announcements - shows important notices at the top of the page
+# =============================================================================
+# Fields:
+#   id: unique identifier, used to remember read state (localStorage)
+#   title: announcement title
+#   content: announcement text
+#   type: type, sets the colour style (info/success/warning/error)
+#   priority: priority number; higher sorts first
+#   color: (optional) custom colour, overrides the type default
+#   publishDate: publish date, format 'YYYY-MM-DD'
+#   startDate: (optional) start showing at, ISO 8601 format
+#   endDate: (optional) stop showing at; hidden automatically after expiry
+#   link: (optional) related link
+#     url: link address
+#     text: link text
+#     external: open in a new window (true/false)
+# -----------------------------------------------------------------------------
+# Uncomment below to enable announcements:
+# announcements:
+#   - id: welcome-2026
+#     title: Welcome to Manoj's Corner!
+#     content: Thanks for visiting. I write about penetration testing, security research, and building offensive tooling.
+#     type: success
+#     priority: 10
+#     color: '#FF6B6B'
+#     publishDate: '2026-01-16'
+# =============================================================================
+# Default Cover List
+# Default covers - posts without a cover pick one at random from this list
+# If unset, the 21 built-in default covers are used (/img/cover/1~21.webp)
+# =============================================================================
+defaultCoverList:
+  - /img/cover/1.webp
+  - /img/cover/2.webp
+  - /img/cover/3.webp
+  - /img/cover/4.webp
+  - /img/cover/5.webp
+  - /img/cover/6.webp
+  - /img/cover/7.webp
+  - /img/cover/8.webp
+  - /img/cover/9.webp
+  - /img/cover/10.webp
+# =============================================================================
+# Content Processing Options
+# Content processing options - control post rendering and interaction
+# =============================================================================
+# Fields:
+#   addBlankTarget: open external links in a new window
+#   smoothScroll: enable smooth scroll animation
+#   addHeadingLevel: add level anchors to headings automatically
+#   enhanceCodeBlock: enhanced code block styling (line numbers, language label, etc.)
+#   enableCodeCopy: show the code block copy button
+#   enableCodeFullscreen: show the code block full-screen button
+#   enableLinkEmbed: enable link card previews (parses OG info)
+#   enableTweetEmbed: enable tweet embeds
+#   enableOGPreview: enable Open Graph preview cards
+#   previewCacheTime: preview info cache time (days)
+#   lazyLoadEmbeds: lazy-load embedded content (better performance)
+#   postCardImagePosition: post card cover position (alternating/left/right)
+# -----------------------------------------------------------------------------
+content:
+  addBlankTarget: true
+  smoothScroll: true
+  addHeadingLevel: true
+  enhanceCodeBlock: true
+  enableCodeCopy: true
+  enableCodeFullscreen: true
+  enableLinkEmbed: true
+  enableCodePenEmbed: true
+  enableTweetEmbed: true
+  enableOGPreview: true
+  previewCacheTime: 30
+  lazyLoadEmbeds: true
+  postCardImagePosition: alternating
+  # Shoka-compatible features (all on by default; set false to disable)
+  enableShokaContainers: true
+  enableShokaAttrs: true
+  enableShokaEffects: true
+  enableShokaSpoiler: true
+  enableShokaRuby: true
+  enableShokaHexoTags: true
+  enableMath: true
+  enableCodeMeta: true
+  enableQuiz: true
+  enableEncryptedBlock: true
+# =============================================================================
+# Navigation Routes
+# Navigation menu - defines the top navigation bar items
+# =============================================================================
+# Fields:
+#   name: menu item display name
+#   path: link path (can be omitted when children exist; clicking expands the submenu)
+#   icon: Iconify icon id, format "collection:icon-name"
+#   children: (optional) submenu list, same structure as the parent
+# -----------------------------------------------------------------------------
+# Icon references:
+#   - Font Awesome 6: https://icon-sets.iconify.design/fa6-solid/
+#   - Remix Icon: https://icon-sets.iconify.design/ri/
+# -----------------------------------------------------------------------------
+navigation:
+  - name: Home
+    nameKey: nav.home
+    path: /
+    icon: ri:home-heart-fill
+  - name: Playbook
+    nameKey: nav.playbook
+    path: https://manojxshrestha.gitbook.io/playbook
+    icon: ri:book-open-line
+    external: true
+  - name: Projects
+    nameKey: nav.projects
+    path: https://github.com/manojxshrestha?tab=repositories
+    icon: ri:code-s-slash-line
+    external: true
+  - name: Writeups
+    path: https://medium.com/@manojxshrestha
+    icon: ri:shield-keyhole-fill
+    external: true
+  - name: Video & Motion
+    path: /videos
+    icon: ri:film-line
+  - name: About
+    nameKey: nav.about
+    path: /about
+    icon: fa6-regular:circle-user
+# =============================================================================
+# Comment System
+# =============================================================================
+# provider: comment system provider ('remark42' | 'giscus' | 'waline' | 'twikoo' | 'none')
+#           set to 'none' or leave unset to disable comments
+# Provider settings:
+# -----------------------------------------------------------------------------
+#   remark42: self-hosted lightweight comment system (https://remark42.com/docs/getting-started/installation/)
+#     host: https://comment.example.com/
+#     siteId: your-site-id
+#   giscus: comment system based on GitHub Discussions (https://giscus.app)
+#     repo: GitHub repository (owner/repo format)
+#     repoId: repository ID (from giscus.app)
+#     category: Discussion category name
+#     categoryId: category ID (from giscus.app)
+#     mapping: mapping mode ('pathname' | 'url' | 'title' | 'og:title' ...)
+#     reactionsEnabled: enable reactions (default: '1') # only '0' | '1'
+#     emitMetadata: emit metadata (default: '0') # only '0' | '1'
+#     inputPosition: input box position ('top' | 'bottom', default: 'top')
+#     lang: language (default: the page locale)
+#     host: custom giscus host (optional) 'https://giscus.app' | '...'
+#     theme: theme (optional) 'light' | 'dark' | '...'
+#     loading: loading mode (optional) 'lazy' | 'eager';
+#   waline: simple, secure comment system (https://waline.js.org)
+#     serverURL: Waline server address (required)
+#     lang: language (default: the page locale)
+#     dark: dark mode support (default: 'html.dark')
+#           - string: CSS selector; dark mode is on when it matches
+#           - true: follow the device
+#           - false: disable dark mode
+#     meta: commenter info fields (default: ['nick', 'mail', 'link'])
+#     requiredMeta: required fields (default: [])
+#     login: login mode ('enable' | 'disable' | 'force', default: 'enable')
+#     wordLimit: comment length limit
+#           - single number: maximum length
+#           - array [min, max]: minimum and maximum length
+#           - 0: no limit (default: 0)
+#     pageSize: comments per page (default: 10)
+#     imageUploader: image uploads (default: false)
+#     highlighter: code highlighting (default: true)
+#     texRenderer: LaTeX rendering (default: false)
+#     search: search (default: false)
+#     reaction: post reactions
+#           - false: disabled (default)
+#           - true: default reactions
+#           - array: custom reaction icon URLs
+#     emoji: emoji packs
+#           - false: disable emoji
+#           - true: default emoji packs
+#           - array: custom emoji pack list (default: ['//unpkg.com/@waline/emojis@1.2.0/weibo'])
+#     commentSorting: comment order ('latest' | 'oldest' | 'hottest', default: 'latest')
+#     noCopyright: hide footer copyright (default: false)
+#     comment: comment count stats (default: true)
+#     pageview: page view stats (default: true)
+#     recaptchaV3Key: reCAPTCHA v3 Key (optional)
+#     turnstileKey: Cloudflare Turnstile Key (optional)
+#     locale: custom UI strings (optional)
+#   twikoo:
+#     envId: # Twikoo environment ID (Tencent Cloud) or Vercel environment URL (required)
+#     region: # environment region, default ap-shanghai
+#     path: # custom JS path used to tell posts apart; set this if your post path is not location.pathname
+#     lang: # language (default: the page locale)
+comment:
+  provider: none
+# =============================================================================
+# Analytics (Umami)
+# =============================================================================
+# id: Umami website ID
+# endpoint: Umami server address
+# enabled: enable analytics
+# statistics_display: stats display settings
+#   token: Umami share-link token (read-only, safe to expose to the client)
+#   article_page_views: show view counts on post pages
+#   footer_site_stats: show site-wide views in the footer Site Stats
+# -----------------------------------------------------------------------------
+analytics:
+  umami:
+    enabled: false
+# =============================================================================
+# SEO Configuration
+# =============================================================================
+# https://github.com/alextim/astro-lib/tree/main/packages/astro-robots-txt#readme
+# robots: robots.txt settings (generated by astro-robots-txt)
+#   policy: crawler policy list (optional, allows all by default)
+#     - userAgent: crawler name, '*' means all
+#     allow: allowed paths (string or array)
+#     disallow: disallowed paths (string or array)
+#   host: add a Host directive (optional, for Yandex)
+# -----------------------------------------------------------------------------
+seo:
+  robots:
+# policy:
+#   - userAgent: '*'
+#     allow: '/'
+#     disallow:
+#       - '/api/'
+# host: true
+# =============================================================================
+# Background Music (BGM)
+# =============================================================================
+bgm:
+  enabled: false
+# =============================================================================
+# Bangumi (Media Tracking)
+# Bangumi page - comment out the whole bangumi section to turn it off (page + nav hide automatically)
+# =============================================================================
+# bangumi:
+#   userId: your-bangumi-username
+#   label: Anime
+#   icon: ri:bilibili-fill
+# =============================================================================
+# Moments (Microblogging)
+# Enable for a Twitter-like microblog feed with channels
+# =============================================================================
+# moments:
+#   enabled: true
+#   route: moments
+#   title: Moments
+#   subtitle: Quick thoughts and updates
+#   ogImage: /img/og-moments.webp
+#   channels:
+#     - id: notes
+#       name: Notes
+#       description: Technical notes and observations
+#       ogImage: /img/og-moments-notes.webp
+#     - id: links
+#       name: Links
+#       description: Interesting links and resources
+#       ogImage: /img/og-moments-links.webp
+# =============================================================================
+# Christmas Easter Egg
+# =============================================================================
+christmas:
+  enabled: false
+  features:
+    snowfall: true
+# =============================================================================
+# Development Tools (Dev Only)
+# Dev tools - only active in development (pnpm dev)
+# =============================================================================
+# When set, post pages in development show an edit button that opens your local editor
+# Fields:
+#   localProjectPath: absolute path of the local project (used to build full file paths)
+#   contentRelativePath: blog content path relative to the project root (default: 'src/content/blog')
+#   editors: editor list
+#     - id: unique editor id
+#     - name: editor display name
+#     - icon: Iconify icon id (search at https://icon-sets.iconify.design/)
+#     - urlTemplate: URL template, supports the {path} placeholder (absolute file path)
+# -----------------------------------------------------------------------------
+dev:
+  localProjectPath: '/home/pwn/my-blog'
+  contentRelativePath: 'src/content/blog'
+  editors:
+    - id: vscode
+      name: VS Code
+      icon: devicon-plain:vscode
+      urlTemplate: 'vscode://file/{path}'
+    - id: cursor
+      name: Cursor
+      icon: simple-icons:cursor
+      urlTemplate: 'cursor://file/{path}'
+    - id: zed
+      name: Zed
+      icon: simple-icons:zedindustries
+      urlTemplate: 'zed://file/{path}'

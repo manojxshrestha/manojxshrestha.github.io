@@ -1,0 +1,278 @@
+---
+import ButtonLink from '@components/control/ButtonLink.astro';
+import type { HomeSiderType } from '@constants/enum';
+import { RESERVED_ROUTES } from '@constants/router';
+import { configuredSeriesSlugs, enabledSeriesSlugs, routers, siteConfig } from '@constants/site-config';
+import { getLqipStyle } from '@lib/lqip';
+import { cn, filterNavItems } from '@lib/utils';
+import { Icon } from 'astro-icon/components';
+import { getLocaleFromUrl, localizedPath, resolveNavName, stripLocaleFromPath, t } from '@/i18n';
+import type { BlogSchema } from '@/types/blog';
+import Social from './Social.astro';
+
+interface Props {
+  type?: HomeSiderType;
+  className?: string;
+  isDrawer?: boolean;
+  frontmatter?: BlogSchema;
+}
+
+const locale = getLocaleFromUrl(Astro.url.pathname);
+
+// 生成唯一 ID 前缀
+const uniqueId = `home-info-${Math.random().toString(36).substring(2, 11)}`;
+const { className } = Astro.props;
+
+// Filter navigation items to exclude disabled series
+const filteredRouters = filterNavItems(routers, configuredSeriesSlugs, enabledSeriesSlugs, RESERVED_ROUTES);
+const strippedPath = stripLocaleFromPath(Astro.url.pathname);
+---
+
+<div class={cn('flex flex-col items-center md:py-2', className)} data-home-info-container={uniqueId}>
+  <div class="relative h-40 w-40 rounded-lg overflow-hidden" style={getLqipStyle((siteConfig.avatar ?? '/img/avatar.webp').replace(/\.(png|jpg|jpeg)$/i, '.webp'))}>
+    <picture>
+      <source media="(max-width: 768px)" srcset={(siteConfig.avatar ?? '/img/avatar.webp').replace(/\.(png|jpg|jpeg|webp)$/i, '-mobile.webp')} type="image/webp" />
+      <img
+        class="shadow-card-darker h-full w-full rounded-lg object-cover transition"
+        src={(siteConfig.avatar ?? '/img/avatar.webp').replace(/\.(png|jpg|jpeg)$/i, '.webp')}
+        alt={`${siteConfig.name ?? ''} avatar`}
+        loading="lazy"
+        decoding="async"
+        width="160"
+        height="160"
+      />
+    </picture>
+  </div>
+
+  <p class="mt-2">{siteConfig?.name}</p>
+  <p class="text-muted-foreground mt-3 text-center">{siteConfig?.description}</p>
+  <Social />
+  <div class="mt-6 flex w-full flex-col items-center gap-2.5">
+    {
+      filteredRouters.map((item, index) => {
+        const displayName = resolveNavName(item.nameKey, item.name, locale);
+        if (item.children?.length) {
+          const collapseId = `${uniqueId}-collapse-${index}`;
+          return (
+            <div
+              class="bg-foreground/10 flex w-40 flex-col rounded-xl opacity-75 transition-all duration-300 hover:opacity-100"
+              data-collapsible
+            >
+              <button
+                class="flex-center hover:bg-foreground/5 h-12 w-full cursor-pointer rounded-xl transition-colors"
+                data-collapse-trigger={collapseId}
+                aria-expanded="false"
+                aria-label={t(locale, 'common.menuLabel', { name: displayName })}
+                type="button"
+              >
+                {item.icon && <Icon name={item.icon} class="mr-1.5" />}
+                {displayName}
+                <Icon
+                  name="ri:arrow-down-s-line"
+                  class="ml-2 size-5 transition-transform duration-300"
+                  data-collapse-icon={collapseId}
+                />
+              </button>
+              <div class="collapse-hidden" data-collapse-content={collapseId} inert aria-hidden="true">
+                <div class="flex flex-col items-center">
+                  {item.children.map((child) => {
+                    const childName = resolveNavName(child.nameKey, child.name, locale);
+                    const childExternal = child.path?.startsWith('http') ?? false;
+                    const childUrl = child.path
+                      ? child.localeIndependent || childExternal
+                        ? child.path
+                        : localizedPath(child.path, locale)
+                      : child.path;
+                    return (
+                      <ButtonLink
+                        url={childUrl}
+                        label={childName}
+                        variant="gradient-shoka"
+                        target={childExternal ? '_blank' : undefined}
+                        rel={childExternal ? 'noopener noreferrer' : undefined}
+                        className={cn('shoka-button-shadow h-12 w-40 rounded-xl text-base tracking-wider', {
+                          'text-muted-foreground/80 hover:bg-muted-foreground/10 bg-none shadow-none hover:shadow-none':
+                            child.path !== strippedPath,
+                        })}
+                      >
+                        {child.icon && <Icon name={child.icon} class="mr-1.5" />}
+                        {childName}
+                      </ButtonLink>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          );
+        }
+        const itemExternal = item.path?.startsWith('http') ?? false;
+        const itemUrl =
+          item.path && (item.localeIndependent || itemExternal) ? item.path : item.path ? localizedPath(item.path, locale) : item.path;
+        return (
+          <ButtonLink
+            url={itemUrl}
+            label={displayName}
+            variant="gradient-shoka"
+            target={itemExternal ? '_blank' : undefined}
+            rel={itemExternal ? 'noopener noreferrer' : undefined}
+            className={cn(
+              'shoka-button-shadow h-12 w-40 rounded-xl text-base tracking-wider transition-all duration-300',
+              {
+                'text-muted-foreground/80 hover:bg-muted-foreground/10 bg-none opacity-75 shadow-none hover:opacity-100 hover:shadow-none':
+                  item.path !== strippedPath,
+              },
+            )}
+          >
+            {item.icon && <Icon name={item.icon} class="mr-1.5" />}
+            {displayName}
+          </ButtonLink>
+        );
+      })
+    }
+  </div>
+</div>
+
+<style>
+  /* 折叠动画使用 CSS Grid 技巧实现平滑的高度过渡 */
+  [data-collapse-content] {
+    display: grid;
+    grid-template-rows: 1fr;
+  }
+
+  [data-collapse-content] > div {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  [data-collapse-content].collapse-hidden {
+    grid-template-rows: 0fr;
+  }
+
+  /* 只在用户未设置 reduce-motion 时应用动画 */
+  @media (prefers-reduced-motion: no-preference) {
+    [data-collapse-content] {
+      transition: grid-template-rows 0.3s ease;
+    }
+  }
+</style>
+<script>
+  let collapseMutationObserver: MutationObserver | null = null;
+
+  function initCollapsible() {
+    // 找到所有 HomeInfo 容器
+    const containers = document.querySelectorAll('[data-home-info-container]');
+
+    containers.forEach((container) => {
+      const triggers = container.querySelectorAll<HTMLButtonElement>('[data-collapse-trigger]');
+
+      triggers.forEach((trigger) => {
+        const targetId = trigger.getAttribute('data-collapse-trigger');
+        if (!targetId) return;
+
+        // 检查是否已经初始化过
+        // 在当前容器内查找对应的元素
+        const content = container.querySelector(`[data-collapse-content="${targetId}"]`) as HTMLElement;
+        const icon = trigger.querySelector(`[data-collapse-icon="${targetId}"]`) as HTMLElement;
+
+        if (!content || !icon) return;
+
+        // Reconcile the SSR state as well as newly inserted nodes after transitions.
+        const syncExpandedState = (isExpanded: boolean) => {
+          content.classList.toggle('collapse-hidden', !isExpanded);
+          content.inert = !isExpanded;
+          content.setAttribute('aria-hidden', String(!isExpanded));
+        };
+        const initiallyExpanded = trigger.getAttribute('aria-expanded') === 'true';
+        syncExpandedState(initiallyExpanded);
+        icon.style.transform = initiallyExpanded ? 'rotate(180deg)' : 'rotate(0deg)';
+
+        if (trigger.hasAttribute('data-initialized')) return;
+        trigger.setAttribute('data-initialized', 'true');
+
+        trigger.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+
+          const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
+
+          // Batch all DOM writes in rAF to avoid forced synchronous reflow
+          requestAnimationFrame(() => {
+            if (isExpanded) {
+              // 折叠
+              if (content.contains(document.activeElement)) trigger.focus();
+              content.classList.add('collapse-hidden');
+              content.inert = true;
+              content.setAttribute('aria-hidden', 'true');
+              icon.style.transform = 'rotate(0deg)';
+              trigger.setAttribute('aria-expanded', 'false');
+            } else {
+              // 展开
+              content.classList.remove('collapse-hidden');
+              content.inert = false;
+              content.setAttribute('aria-hidden', 'false');
+              icon.style.transform = 'rotate(180deg)';
+              trigger.setAttribute('aria-expanded', 'true');
+            }
+          });
+        });
+      });
+    });
+  }
+
+  function cleanupObserver() {
+    if (collapseMutationObserver) {
+      collapseMutationObserver.disconnect();
+      collapseMutationObserver = null;
+    }
+  }
+
+  function setupObserver() {
+    cleanupObserver();
+
+    // Guard: only observe if there are collapsible containers in the page.
+    // Previously observed document.body with subtree:true which fired on every
+    // DOM change across the whole page (React hydration, Astro transitions, etc.)
+    // and caused forced reflow via repeated layout reads.
+    const containers = document.querySelectorAll('[data-home-info-container]');
+    if (containers.length === 0) return;
+
+    collapseMutationObserver = new MutationObserver((mutations) => {
+      // Only re-init when nodes are actually added (not attribute/text changes)
+      const hasAddedNodes = mutations.some((m) => m.addedNodes.length > 0);
+      if (!hasAddedNodes) return;
+
+      // Defer to next frame to batch with any pending DOM work
+      requestAnimationFrame(initCollapsible);
+    });
+
+    // Observe only the specific containers that have collapsibles,
+    // not all of document.body — this prevents false-positive fires from
+    // React hydration or other islands updating elsewhere in the page.
+    containers.forEach((container) => {
+      collapseMutationObserver!.observe(container, {
+        childList: true,
+        subtree: true,
+      });
+    });
+  }
+
+  // 初始化
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => {
+      initCollapsible();
+      setupObserver();
+    });
+  } else {
+    initCollapsible();
+    setupObserver();
+  }
+
+  // 支持 Astro 的视图过渡
+  document.addEventListener('astro:page-load', () => {
+    initCollapsible();
+    setupObserver();
+  });
+
+  // 页面切换前清理观察器
+  document.addEventListener('astro:before-swap', cleanupObserver);
+</script>

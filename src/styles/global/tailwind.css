@@ -1,0 +1,198 @@
+@import "@fontsource/jetbrains-mono/400.css";
+@import "./reset.css";
+@import "tailwindcss";
+@import "./utils.css";
+@config "../../../tailwind.config.mjs";
+
+/* Code Zero capitals traced from the Code Geass specimen; lowercase renders as capitals (plus comma, period, apostrophe). */
+@font-face {
+  font-family: "Code Zero Traced";
+  src: url("../../assets/fonts/code-zero-traced.woff2") format("woff2");
+  font-display: swap;
+}
+
+@utility font-geass {
+  font-family: "Code Zero Traced", "JetBrains Mono", monospace;
+}
+
+/*
+  The default border color has changed to `currentColor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  * {
+    @apply border-border;
+  }
+  button {
+    @apply cursor-pointer;
+  }
+
+  body {
+    overscroll-behavior-y: none;
+    background: linear-gradient(to top, var(--gradient-bg-end) 0, var(--gradient-bg-start) 30%) no-repeat bottom;
+    scroll-behavior: smooth;
+    letter-spacing: 0.02em;
+    color: hsl(var(--foreground));
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    letter-spacing: 0.02em;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.25);
+  }
+
+  /* Japanese pages: use Gen Jyuu Gothic P for correct JIS glyphs (fix #113) */
+  :lang(ja) {
+    font-family: "Gen Jyuu Gothic P", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  :lang(ja) :is(h1, h2, h3, h4, h5, h6) {
+    font-family: "Gen Jyuu Gothic P", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  html {
+    scrollbar-gutter: stable;
+    background: linear-gradient(to top, var(--gradient-bg-end) 0, var(--gradient-bg-start) 30%) no-repeat bottom;
+    overflow: auto;
+  }
+
+  @media (992px >= width) {
+    html {
+      scrollbar-gutter: auto;
+    }
+  }
+
+  .vertical-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--primary) / 0.45) transparent;
+  }
+
+  .vertical-scrollbar::-webkit-scrollbar {
+    display: block;
+    width: var(--scrollbar-width, 6px);
+    background: transparent;
+  }
+
+  .vertical-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .vertical-scrollbar::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary) / 0.45);
+    border-radius: 9999px;
+  }
+
+  .vertical-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary) / 0.75);
+  }
+
+  .horizontal-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--primary) / 0.45) transparent;
+  }
+
+  .horizontal-scrollbar::-webkit-scrollbar {
+    display: block;
+    height: var(--scrollbar-width, 6px);
+    background: transparent;
+  }
+
+  .horizontal-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .horizontal-scrollbar::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary) / 0.45);
+    border-radius: 9999px;
+  }
+
+  .horizontal-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary) / 0.75);
+  }
+
+  .scrollbar-hidden {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+}
+
+/* utils */
+@layer components {
+  .shoka-button-shadow {
+    box-shadow: 0 0 0.75rem var(--color-pink-a3);
+    &:hover {
+      box-shadow: 0 0 0.75rem var(--color-pink);
+    }
+  }
+  #site-header {
+    @apply relative translate-y-0 text-white transition-transform duration-300;
+
+    /* Pseudo-element for gradient background with opacity transition */
+    &::before {
+      content: "";
+      @apply pointer-events-none absolute inset-0 -z-1 bg-background/95 dark:bg-[#0c0a1d]/95 backdrop-blur-md border-b border-white/10 shadow-md opacity-0 transition-opacity duration-300 ease-out;
+    }
+
+    button,
+    a {
+      @apply shadow-text;
+      &::after {
+        transition-duration: 400ms;
+        @apply bg-white;
+      }
+    }
+    .nav-dropdown a {
+      text-shadow: none;
+    }
+  }
+  .clip-path-post-img-left {
+    clip-path: polygon(0 0, 92% 0%, 100% 100%, 0% 100%);
+  }
+  .clip-path-post-img-right {
+    clip-path: polygon(0 0%, 100% 0%, 100% 100%, 8% 100%);
+  }
+  .logo-text {
+    font-size: 2rem;
+    text-shadow:
+      3px 4px 2px #060000,
+      -1px -1px 0px #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    line-height: 0.95;
+    text-align: center;
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 700;
+    color: #5a4bd6;
+  }
+}
+
+/* Wordmark: light violet over the hero art; the deeper accent once the light-theme header gets its pale background. */
+#site-header {
+  --logo-color: #b3abf5;
+}
+html:not(.dark) #site-header.with-background {
+  --logo-color: #5a4bd6;
+}
+.logo-mark {
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.45));
+}
+
+.dark .logo-text {
+  color: #8b80ee;
+}

@@ -1,0 +1,100 @@
+---
+import { buttonVariants } from '@components/ui/button';
+import { Routes } from '@constants/router';
+import { siteConfig } from '@constants/site-config';
+import {
+  type Category,
+  getCategoryByLink,
+  getCategoryList,
+  getParentCategory,
+  getPostsByCategory,
+  translateCategoryName,
+} from '@lib/content';
+import { toPostRefs } from '@lib/content/transforms';
+import { getLqipStyle } from '@lib/lqip';
+import { cn } from '@lib/utils';
+import { getLocaleFromUrl, localizedPath, t } from '@/i18n';
+import type { PostRef } from '@/types/blog';
+
+interface CategoryWithPosts {
+  link: string;
+  label?: string;
+  image: string;
+  description?: string;
+  posts: PostRef[];
+  category: Category | null;
+  parentCategory: Category | null;
+  comingSoon: boolean;
+  url?: string;
+  external?: boolean;
+}
+
+const locale = getLocaleFromUrl(Astro.url.pathname);
+const { categories } = await getCategoryList(locale);
+
+const categoryPosts: CategoryWithPosts[] = await Promise.all(
+  siteConfig.featuredCategories?.map(async (category) => {
+    const categoryInfo = getCategoryByLink(categories, category?.link);
+    const comingSoon = !!category.comingSoon && !categoryInfo;
+    const posts = comingSoon ? [] : await getPostsByCategory(categoryInfo?.name ?? '', locale);
+    return {
+      link: category.link,
+      label: category?.label,
+      image: category.image,
+      description: category.description,
+      category: categoryInfo,
+      parentCategory: getParentCategory(categoryInfo, categories),
+      posts: toPostRefs(posts),
+      comingSoon,
+      url: category.url,
+      external: category.external,
+    };
+  }) || [],
+);
+---
+
+{/* Theme breakpoints are max-width based, so `md:` (≤768px) is the mobile/tablet
+    override that beats `lg:grid-cols-4` (≤1440px). Desktop layout is unchanged. */}
+<div class="grid w-full grid-cols-1 md:grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+  {
+    categoryPosts.map((category) => {
+      const categoryInfo = category?.category;
+      const displayName = translateCategoryName(category?.label ?? categoryInfo?.name ?? '', locale);
+      const cardHref = category.url ?? localizedPath(Routes.Categories + '/' + (category?.link ?? ''), locale);
+      const cardTarget = category.external ? '_blank' : undefined;
+      const cardRel = category.external ? 'noopener noreferrer' : undefined;
+      return (
+        <a
+          href={cardHref}
+          target={cardTarget}
+          rel={cardRel}
+          aria-label={t(locale, 'category.postsInCategory', { name: displayName })}
+          class="group relative block aspect-video rounded-xl overflow-hidden bg-gradient-start shadow-card transition-all duration-300 hover:shadow-xl hover:scale-[1.02]"
+        >
+          <img
+            style={getLqipStyle(category.image)}
+            src={category.image}
+            alt={category.label}
+            loading="lazy"
+            decoding="async"
+            class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/55 to-black/45 z-10" />
+          <div class="absolute inset-0 z-20 flex flex-col items-center justify-center p-4 text-center">
+            <h3 class="text-lg font-semibold text-white drop-shadow-lg text-balance">{displayName}</h3>
+            {
+              category.description && (
+                <p class="mt-1 text-sm text-white/80 drop-shadow-sm line-clamp-2">{category.description}</p>
+              )
+            }
+          </div>
+          <div class="absolute right-4 bottom-4 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <span class={cn('inline-flex items-center justify-center px-3 py-1.5 rounded-full text-xs font-medium transition-all', buttonVariants({ variant: 'default' }))}>
+              View →
+            </span>
+          </div>
+        </a>
+      );
+    })
+  }
+</div>
