@@ -5,9 +5,12 @@ import { CONTENT_PADDING } from '@constants/layout';
 import { seoConfig, siteConfig } from '@constants/site-config';
 import Layout from '@layouts/Layout.astro';
 import TwoColumnLayout from '@layouts/TwoColumnLayout.astro';
+import { Icon } from 'astro-icon/components';
+import type { Resume } from 'types/resume';
 import CategoryCards from '@/components/post/CategoryCards.astro';
 import Divider from '@/components/ui/divider';
-import { defaultLocale, t } from '@/i18n';
+import { defaultLocale, localizedPath, t } from '@/i18n';
+import resumeData from '../data/resume.yaml';
 
 interface Props {
   locale?: string;
@@ -15,20 +18,111 @@ interface Props {
 
 // Root pages render the default locale; `[lang]/` mirrors pass their locale in explicitly.
 const { locale = defaultLocale } = Astro.props;
+
+const resume = resumeData as unknown as Resume;
+const featuredProjects = resume.projects.filter((p) => p.featured).slice(0, 2);
+const btn =
+  'inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
+const card = 'flex h-full flex-col gap-1.5 rounded-xl border border-border bg-card p-4';
 ---
 
-<Layout locale={locale} title={seoConfig.title}>
+<Layout locale={locale} title={seoConfig.title} description={resume.summary}>
   <TwoColumnLayout>
     <Cover slot="cover" />
     <HomeSider slot="sider" />
     <div
-      class={`bg-gradient-start shadow-box tablet:shadow-none flex flex-col gap-4 overflow-hidden  ${CONTENT_PADDING.standard}`}
+      class={`bg-gradient-start shadow-box tablet:shadow-none flex flex-col gap-10 overflow-hidden ${CONTENT_PADDING.standard}`}
     >
+      <section aria-label="Introduction" class="not-prose flex flex-col gap-4">
+        <div class="flex items-start gap-5 md:flex-col">
+          <img
+            src={siteConfig.avatar}
+            alt={resume.name}
+            width="96"
+            height="96"
+            class="size-24 shrink-0 rounded-full border border-border object-cover"
+          />
+          <div class="flex min-w-0 flex-col gap-3">
+            <div class="flex flex-col gap-1">
+              <h1 class="text-2xl font-bold text-balance text-foreground">{resume.name}</h1>
+              <p class="text-primary">{resume.headline}</p>
+            </div>
+            <p class="max-w-[60ch] leading-relaxed text-pretty text-foreground">{resume.tagline}</p>
+            <p class="flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground">
+              <span class="size-2 rounded-full bg-green-500" aria-hidden="true"></span>
+              <span>{resume.availability}</span>
+              <span aria-hidden="true">&middot;</span>
+              <span>{resume.location}</span>
+            </p>
+            <div class="flex flex-wrap items-center gap-2">
+              <a
+                href={resume.pdf}
+                download
+                class={`${btn} border-primary bg-primary text-primary-foreground hover:opacity-90`}
+              >
+                <Icon name="ri:download-2-line" aria-hidden="true" />Resume (PDF)
+              </a>
+              <a
+                href={localizedPath('/resume', locale)}
+                class={`${btn} border-border bg-card text-foreground hover:border-primary/25 hover:bg-primary/10`}
+              >
+                <Icon name="ri:file-text-line" aria-hidden="true" />Full resume
+              </a>
+              <a
+                href={localizedPath('/about', locale)}
+                class={`${btn} border-border bg-card text-foreground hover:border-primary/25 hover:bg-primary/10`}
+              >
+                <Icon name="ri:user-line" aria-hidden="true" />About me
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-label="Highlights" class="flex flex-col gap-4">
+        <Divider>{t(locale, 'home.highlights')}</Divider>
+        <ul class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3" style="list-style:none;padding:0;margin:0">
+          {
+            resume.highlights.map((h) => (
+              <li class={card}>
+                <p class="text-sm leading-relaxed text-pretty text-foreground">
+                  {h.text.split(/(70\+|CPTS|CWES)/g).map((part) =>
+                    /^(70\+|CPTS|CWES)$/.test(part) ? <span class="font-bold text-primary">{part}</span> : part,
+                  )}
+                </p>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section aria-label="Selected work" class="flex flex-col gap-4">
+        <Divider>{t(locale, 'home.selectedWork')}</Divider>
+        <ul class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3" style="list-style:none;padding:0;margin:0">
+          {
+            featuredProjects.map((p) => (
+              <li class={card}>
+                <a href={p.url} class="font-bold text-primary hover:underline">
+                  {p.name}
+                </a>
+                <p class="text-xs leading-relaxed text-pretty text-muted-foreground">{p.summary}</p>
+              </li>
+            ))
+          }
+          <li class={card}>
+            <a href={localizedPath('/videos', locale)} class="font-bold text-primary hover:underline">
+              {t(locale, 'nav.videos')}
+            </a>
+            <p class="text-xs leading-relaxed text-pretty text-muted-foreground">{t(locale, 'videos.description')}</p>
+          </li>
+        </ul>
+      </section>
+
       {!!siteConfig?.featuredCategories?.length && (
-        <>
-          <Divider className="mt-6">{t(locale, 'post.featuredCategories')}</Divider>
+        <section aria-label={t(locale, 'post.featuredCategories')} class="flex flex-col gap-4">
+          <Divider>{t(locale, 'post.featuredCategories')}</Divider>
           <CategoryCards />
-        </>
+        </section>
       )}
     </div>
   </TwoColumnLayout>

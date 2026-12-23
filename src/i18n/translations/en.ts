@@ -417,6 +417,10 @@ export const uiStrings = {
   'bangumi.error': 'Failed to load, please try again',
   'bangumi.retry': 'Retry',
 
+  // ── Home ───────────────────────────────────────────────────
+  'home.highlights': 'Highlights',
+  'home.selectedWork': 'Selected work',
+
   // ── Videos ─────────────────────────────────────────────────
   'nav.videos': 'Video & Motion',
   'videos.subtitle': 'Promotional videos, product showcases, and motion graphics',
