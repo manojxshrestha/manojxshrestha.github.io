@@ -21,7 +21,20 @@ const resume = resumeData as unknown as Resume;
 const featured = resume.projects.filter((p) => p.featured);
 const chip = 'rounded-md border border-border bg-primary/10 px-2 py-0.5 text-xs text-foreground';
 
-const achievements = resume.achievements;
+// Order cards shortest → longest rendered text so visually similar cards
+// share a row in the 2-column grid (avoids ragged row heights).
+const textLength = (...parts: (string | undefined)[]) =>
+  parts.reduce((sum, part) => sum + (part ? part.length : 0), 0);
+const achievements = [...resume.achievements].sort(
+  (a, b) => textLength(a.rank, a.event, a.note, a.year) - textLength(b.rank, b.event, b.note, b.year),
+);
+const community = [...resume.community].sort(
+  (a, b) => textLength(a.role, a.org, a.detail) - textLength(b.role, b.org, b.detail),
+);
+const certifications = [...resume.certifications].sort(
+  (a, b) =>
+    textLength(a.issuer, a.title, a.note, a.year) - textLength(b.issuer, b.title, b.note, b.year),
+);
 const posts: { title: string; url: string; tags: string[] }[] = [];
 const skillGroups = resume.skills.map((g) => ({
   group: g.group,
@@ -124,7 +137,7 @@ const card = 'flex h-full flex-col gap-1.5 rounded-xl border border-border bg-ca
             ))
           }
           {
-            resume.community.map((c) => (
+            community.map((c) => (
               <li class={card}>
                 <span class="text-xl font-bold text-primary">{c.role}</span>
                 <span class="text-sm text-foreground">
@@ -139,9 +152,9 @@ const card = 'flex h-full flex-col gap-1.5 rounded-xl border border-border bg-ca
 
       <section class="flex flex-col gap-4">
         <SectionHeading title="Training & Preparation" />
-        <CertMarquee label="Training & Preparation" count={resume.certifications.length}>
+        <CertMarquee label="Training & Preparation" count={certifications.length}>
           {
-            resume.certifications.map((c) => (
+            certifications.map((c) => (
               <li class={card}>
                 {c.image && (
                   <button type="button" data-zoom class="cert-zoom-btn mb-1" aria-label={`Enlarge ${c.issuer} ${c.title} certificate`}>

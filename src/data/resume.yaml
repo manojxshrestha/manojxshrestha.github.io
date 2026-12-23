@@ -177,11 +177,10 @@ playbook:
     - '30-Chapter Network Security Course: ARP/DNS spoofing, MITM attacks, and Wi-Fi security testing'
 
 achievements:
-  - { rank: '70+', event: OffSec Proving Grounds Machines, href: 'https://manojxshrestha.gitbook.io/playbook/proving-grounds-writeups', note: 'Windows, Linux, Active Directory, so on' }
-  - { rank: Completed, event: HTB CPTS Path, href: 'https://manojxshrestha.gitbook.io/playbook/cpts' }
-  - { rank: Completed, event: HTB CWES Path }
-  - { rank: 'Open Sourced', event: OpenSwarm, href: 'https://github.com/manojxshrestha/openswarm', note: 'An LLM-agnostic, MCP-powered autonomous security-testing system with specialized agents, evidence-driven execution, persistent engagement intelligence, and human-controlled security boundaries.' }
+  - { rank: '70+', event: OffSec Proving Grounds Machines, href: 'https://manojxshrestha.gitbook.io/playbook/proving-grounds-writeups', note: 'Windows, Linux, Active Directory, and more' }
+  - { rank: Completed, event: 'HTB CWES Path & HTB CPTS Path', href: 'https://manojxshrestha.gitbook.io/playbook/cpts' }
   - { rank: 'Open Sourced', event: SwarmRecon, href: 'https://github.com/manojxshrestha/swarmrecon', note: 'Automated 15-step web reconnaissance toolkit integrating 20+ security tools into a single streamlined workflow.' }
+  - { rank: 'Open Sourced', event: OpenSwarm, href: 'https://github.com/manojxshrestha/openswarm', note: 'An LLM-agnostic, MCP-powered autonomous security-testing system with specialized agents, evidence-driven execution, persistent engagement intelligence, and human-controlled security boundaries.' }
 
 community:
   - { role: Security Playbook Author, org: manojxshrestha.gitbook.io/playbook, href: 'https://manojxshrestha.gitbook.io/playbook', detail: 'Documented CPTS, OSCP, and eCPPTv3 study notes, 70+ Proving Grounds writeups, 55+ web vulnerability types, comprehensive Active Directory penetration testing methodologies, and a 30-chapter network security course.' }
