@@ -24,24 +24,26 @@ const title = `${t(locale, 'nav.videos')} | ${seoConfig.title}`;
 
 // Row 1: 2 videos with 4:3 ratio (my films — no on-card title)
 const brandFilms: VideoItem[] = [
-  { src: '/videos/brand-film-4x3.mp4', aspectRatio: 'aspect-[4/3]' },
-  { src: '/videos/brand-film-useme-4x3.mp4', aspectRatio: 'aspect-[4/3]' },
+  { src: '/videos/brand-film-4x3.mp4', poster: '/img/posters/brand-film-4x3.webp', aspectRatio: 'aspect-[4/3]' },
+  { src: '/videos/brand-film-useme-4x3.mp4', poster: '/img/posters/brand-film-useme-4x3.webp', aspectRatio: 'aspect-[4/3]' },
 ];
 
 // Row 2: 2 videos with 16:9 ratio (short films — no on-card title)
 const wideVideos: VideoItem[] = [
   { src: '/videos/manifesto-16x9.mp4', poster: '/img/posters/manifesto.webp', aspectRatio: 'aspect-video' },
   { src: '/videos/profile-16x9.mp4', poster: '/img/posters/profile.webp', aspectRatio: 'aspect-video' },
+  { src: '/videos/HyperVisuals-16x9.mp4', aspectRatio: 'aspect-video' },
+  { src: '/videos/lumera-ad-16x9.mp4', aspectRatio: 'aspect-video' },
 ];
 
 // Row 3: 6 videos with 3:4 ratio (lyric films) - 3 columns per row (2 rows)
 const portraitVideos: VideoItem[] = [
-  { src: '/videos/01-i-know-it-hurts-3x4.mp4', aspectRatio: 'aspect-[3/4]' },
-  { src: '/videos/02-mutuko-3x4.mp4', aspectRatio: 'aspect-[3/4]' },
-  { src: '/videos/03-haan-hum-hain-3x4.mp4', aspectRatio: 'aspect-[3/4]' },
-  { src: '/videos/04-go-3x4.mp4', aspectRatio: 'aspect-[3/4]' },
-  { src: '/videos/05-love-skyline-3x4.mp4', aspectRatio: 'aspect-[3/4]' },
-  { src: '/videos/06-trust-3x4.mp4', aspectRatio: 'aspect-[3/4]' },
+  { src: '/videos/01-i-know-it-hurts-3x4.mp4', poster: '/img/posters/01-i-know-it-hurts-3x4.webp', aspectRatio: 'aspect-[3/4]' },
+  { src: '/videos/02-mutuko-3x4.mp4', poster: '/img/posters/02-mutuko-3x4.webp', aspectRatio: 'aspect-[3/4]' },
+  { src: '/videos/03-haan-hum-hain-3x4.mp4', poster: '/img/posters/03-haan-hum-hain-3x4.webp', aspectRatio: 'aspect-[3/4]' },
+  { src: '/videos/04-go-3x4.mp4', poster: '/img/posters/04-go-3x4.webp', aspectRatio: 'aspect-[3/4]' },
+  { src: '/videos/05-love-skyline-3x4.mp4', poster: '/img/posters/05-love-skyline-3x4.webp', aspectRatio: 'aspect-[3/4]' },
+  { src: '/videos/06-trust-3x4.mp4', poster: '/img/posters/06-trust-3x4.webp', aspectRatio: 'aspect-[3/4]' },
 ];
 ---
 
@@ -62,7 +64,8 @@ const portraitVideos: VideoItem[] = [
                 <div data-video-wrap class={`relative overflow-hidden ${video.aspectRatio}`}>
                   <video
                     src={video.src}
-                    preload="auto"
+                    poster={video.poster}
+                    preload="metadata"
                     class="absolute inset-0 m-0 h-full w-full cursor-pointer object-cover transition-transform duration-500 group-hover:scale-105"
                     playsinline
                     disablepictureinpicture
@@ -92,7 +95,7 @@ const portraitVideos: VideoItem[] = [
                   <video
                     src={video.src}
                     poster={video.poster}
-                    preload="auto"
+                    preload="metadata"
                     class="absolute inset-0 m-0 h-full w-full cursor-pointer object-contain transition-transform duration-500 group-hover:scale-105"
                     playsinline
                     disablepictureinpicture
@@ -121,7 +124,8 @@ const portraitVideos: VideoItem[] = [
                 <div data-video-wrap class={`relative overflow-hidden ${video.aspectRatio}`}>
                   <video
                     src={video.src}
-                    preload="auto"
+                    poster={video.poster}
+                    preload="metadata"
                     class="absolute inset-0 m-0 h-full w-full cursor-pointer object-cover transition-transform duration-500 group-hover:scale-105"
                     playsinline
                     disablepictureinpicture
