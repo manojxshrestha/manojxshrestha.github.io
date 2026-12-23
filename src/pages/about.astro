@@ -122,8 +122,32 @@ const card = 'flex h-full flex-col gap-1.5 rounded-xl border border-border bg-ca
       </section>
 
       <section class="flex flex-col gap-4">
+        <SectionHeading title="Security Playbook" />
+        {
+          community.map((c) => (
+            <div class={card}>
+              {c.href ? (
+                <a
+                  href={c.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-foreground transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                >
+                  <span class="text-xl font-bold text-primary">{c.role.replace(/\s+Author$/, '')}</span>
+                  <span class="text-sm text-muted-foreground">{c.org}</span>
+                </a>
+              ) : (
+                <span class="text-xl font-bold text-primary">{c.role.replace(/\s+Author$/, '')}</span>
+              )}
+              <p class="text-xs leading-relaxed text-pretty text-muted-foreground">{c.detail}</p>
+            </div>
+          ))
+        }
+      </section>
+
+      <section class="flex flex-col gap-4">
         <SectionHeading title="Achievements" />
-        <CardGrid label="Achievements and community">
+        <CardGrid label="Achievements">
           {
             achievements.map((a) => (
               <li class={card}>
@@ -133,17 +157,6 @@ const card = 'flex h-full flex-col gap-1.5 rounded-xl border border-border bg-ca
                   {a.year && <span class="text-muted-foreground"> {a.year}</span>}
                 </span>
                 {a.note && <span class="text-xs text-muted-foreground">{a.note}</span>}
-              </li>
-            ))
-          }
-          {
-            community.map((c) => (
-              <li class={card}>
-                <span class="text-xl font-bold text-primary">{c.role}</span>
-                <span class="text-sm text-foreground">
-                  {c.href ? <a href={c.href} class="hover:text-primary hover:underline">{c.org}</a> : c.org}
-                </span>
-                <span class="text-xs leading-relaxed text-pretty text-muted-foreground">{c.detail}</span>
               </li>
             ))
           }

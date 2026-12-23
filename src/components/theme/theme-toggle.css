@@ -8,10 +8,10 @@
 
 .toggle-indicator {
   border-radius: 50%;
-  width: 32px;
-  height: 32px;
+  width: 24px;
+  height: 24px;
   position: relative;
-  box-shadow: inset 14px -14px 0 0 var(--theme-toggle-color, #ffbb52);
+  box-shadow: inset 10.5px -10.5px 0 0 var(--theme-toggle-color, #ffbb52);
   transform: scale(1) rotate(-2deg);
   transition:
     box-shadow 0.5s ease 0s,
@@ -32,29 +32,29 @@
 
 .toggle-indicator::after {
   content: "";
-  width: 7px;
-  height: 7px;
+  width: 5.25px;
+  height: 5.25px;
   border-radius: 50%;
-  margin: -3.5px 0 0 -3.5px;
+  margin: -2.625px 0 0 -2.625px;
   position: absolute;
   top: 50%;
   left: 50%;
   box-shadow:
-    0 -20px 0 var(--theme-toggle-color, #ffbb52),
-    0 20px 0 var(--theme-toggle-color, #ffbb52),
-    20px 0 0 var(--theme-toggle-color, #ffbb52),
-    -20px 0 0 var(--theme-toggle-color, #ffbb52),
-    13px 13px 0 var(--theme-toggle-color, #ffbb52),
-    -13px 13px 0 var(--theme-toggle-color, #ffbb52),
-    13px -13px 0 var(--theme-toggle-color, #ffbb52),
-    -13px -13px 0 var(--theme-toggle-color, #ffbb52);
+    0 -15px 0 var(--theme-toggle-color, #ffbb52),
+    0 15px 0 var(--theme-toggle-color, #ffbb52),
+    15px 0 0 var(--theme-toggle-color, #ffbb52),
+    -15px 0 0 var(--theme-toggle-color, #ffbb52),
+    9.75px 9.75px 0 var(--theme-toggle-color, #ffbb52),
+    -9.75px 9.75px 0 var(--theme-toggle-color, #ffbb52),
+    9.75px -9.75px 0 var(--theme-toggle-color, #ffbb52),
+    -9.75px -9.75px 0 var(--theme-toggle-color, #ffbb52);
   transform: scale(0);
   transition: all 0.3s ease;
 }
 
 /* Dark mode (moon) — driven by the button's aria-pressed state */
 .theme-toggle[aria-pressed='true'] .toggle-indicator {
-  box-shadow: inset 28px -28px 0 0 var(--theme-background-color, #17181c);
+  box-shadow: inset 21px -21px 0 0 var(--theme-background-color, #17181c);
   transform: scale(0.5) rotate(0deg);
   transition:
     transform 0.3s ease 0.1s,

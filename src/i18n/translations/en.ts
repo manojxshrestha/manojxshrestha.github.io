@@ -425,7 +425,7 @@ export const uiStrings = {
   'nav.videos': 'Video & Motion',
   'videos.subtitle': 'Promotional videos, product showcases, and motion graphics',
   'videos.description':
-    'A showcase of my video projects — brand films, cinematic edits, and kinetic lyric films, cut frame-by-frame to measured sound.',
+    'A collection of brand films, cinematic edits, and motion pieces, crafted around rhythm, timing, and visual storytelling.',
 
   // ── Moments ────────────────────────────────────────────────
   'nav.moments': 'Moments',

@@ -46,7 +46,12 @@ const wideVideos: VideoItem[] = [
     poster: '/img/posters/manifesto.webp',
     aspectRatio: 'aspect-video',
   },
-  { src: '/videos/profile-16x9.mp4', title: 'Profile', poster: '/img/posters/profile.webp', aspectRatio: 'aspect-video' },
+  {
+    src: '/videos/profile-16x9.mp4',
+    title: 'Profile',
+    poster: '/img/posters/profile.webp',
+    aspectRatio: 'aspect-video',
+  },
   {
     src: '/videos/HyperVisuals-16x9.mp4',
     title: 'HyperVisuals',
@@ -83,7 +88,12 @@ const portraitVideos: VideoItem[] = [
     poster: '/img/posters/03-haan-hum-hain-3x4.webp',
     aspectRatio: 'aspect-[3/4]',
   },
-  { src: '/videos/04-go-3x4.mp4', title: 'Go', poster: '/img/posters/04-go-3x4.webp', aspectRatio: 'aspect-[3/4]' },
+  {
+    src: '/videos/04-go-3x4.mp4',
+    title: 'Go',
+    poster: '/img/posters/04-go-3x4.webp',
+    aspectRatio: 'aspect-[3/4]',
+  },
   {
     src: '/videos/05-love-skyline-3x4.mp4',
     title: 'Love Skyline',
@@ -102,18 +112,45 @@ const portraitVideos: VideoItem[] = [
 <Layout
   locale={locale}
   title={title}
-  description="Montage films, brand films and lyric videos edited by Manoj Shrestha."
+  description="Video editing and motion graphics by Manoj Shrestha — brand films, product showcases, advertisements, social edits and kinetic lyric videos made with Premiere Pro and a private motion-graphics pipeline."
 >
   <TwoColumnLayout>
     <Cover slot="cover" title={t(locale, 'nav.videos')} subtitle={t(locale, 'videos.subtitle')} />
     <HomeSider slot="sider" />
     <div class={`bg-gradient-start shadow-box tablet:shadow-none flex flex-col overflow-hidden ${CONTENT_PADDING.standard}`}>
       <div class="prose dark:prose-invert mx-auto">
+        <div class="not-prose mb-10 flex flex-col gap-5">
+          <div>
+            <p class="m-0 text-2xl font-bold text-balance text-foreground">I turn tech into videos worth watching.</p>
+            <p class="mt-3 max-w-[68ch] text-pretty text-foreground">
+              As a penetration tester, developer, and video creator, I bring a technical perspective to visual storytelling. I understand
+              technology beyond the surface, which helps me turn complex ideas, products, and tools into engaging promotional videos,
+              motion graphics, and visual stories that are clear, compelling, and memorable.
+            </p>
+          </div>
+
+          <ul class="m-0 grid list-none grid-cols-1 gap-3 p-0 sm:grid-cols-2" aria-label="Video services and tools">
+            <li class="rounded-xl border border-border bg-card p-4">
+              <p class="m-0 text-sm font-bold text-foreground">Video editing</p>
+              <p class="mt-1.5 mb-0 text-xs leading-relaxed text-muted-foreground">
+                Brand films, product showcases, advertisements, social media edits, and cinematic montages, crafted in Adobe Premiere Pro.
+              </p>
+            </li>
+            <li class="rounded-xl border border-border bg-card p-4">
+              <p class="m-0 text-sm font-bold text-foreground">Motion graphics</p>
+              <p class="mt-1.5 mb-0 text-xs leading-relaxed text-muted-foreground">
+                Kinetic typography, lyric videos, and SaaS/product animations created with HyperVisuals — my private, beat-synced workflow featuring 35+ genre profiles.
+              </p>
+            </li>
+          </ul>
+        </div>
+
         <p>{t(locale, 'videos.description')}</p>
-        
+
         {/* Row 1: My Films - 4:3 ratio, 2 columns */}
         <section class="mb-12">
-          <h2 class="text-center text-xl font-semibold mb-4">My Montages</h2>
+          <h2 class="text-center text-xl font-semibold mb-2">Brand Films &amp; Montages</h2>
+          <p class="mb-5 text-center text-sm text-muted-foreground">Brand edits focused on visuals, pacing, and rhythm.</p>
           <div class="grid gap-6 grid-cols-2 md:grid-cols-1">
             {brandFilms.map((video) => (
               <article class="group relative bg-gradient-start rounded-xl overflow-hidden shadow-card transition-all duration-300 hover:shadow-xl hover:scale-[1.02]">
@@ -155,7 +192,8 @@ const portraitVideos: VideoItem[] = [
 
         {/* Row 2: Wide Videos - 16:9 ratio, 2 columns */}
         <section class="mb-12">
-          <h2 class="text-center text-xl font-semibold mb-4">Manifesto &amp; Profile</h2>
+          <h2 class="text-center text-xl font-semibold mb-2">Concepts &amp; Product Films</h2>
+          <p class="mb-5 text-center text-sm text-muted-foreground">Personal statements, profile films, product spots and motion-graphics experiments.</p>
           <div class="grid gap-6 grid-cols-2 md:grid-cols-1">
             {wideVideos.map((video) => (
               <article class="group relative bg-gradient-start rounded-xl overflow-hidden shadow-card ring-1 ring-white/10 transition-all duration-300 hover:shadow-xl hover:scale-[1.02]">
@@ -197,7 +235,8 @@ const portraitVideos: VideoItem[] = [
 
         {/* Row 3: Lyric Films - 3:4 ratio, 3 columns per row */}
         <section>
-          <h2 class="text-center text-xl font-semibold mb-4">Lyric Videos</h2>
+          <h2 class="text-center text-xl font-semibold mb-2">Lyric Videos</h2>
+          <p class="mb-5 text-center text-sm text-muted-foreground">Beat-synced typography and visual edits designed for short-form viewing.</p>
           <div class="grid gap-6 grid-cols-3 md:grid-cols-2">
             {portraitVideos.map((video) => (
               <article class="group relative bg-gradient-start rounded-xl overflow-hidden shadow-card transition-all duration-300 hover:shadow-xl hover:scale-[1.02]">
@@ -236,6 +275,8 @@ const portraitVideos: VideoItem[] = [
             ))}
           </div>
         </section>
+
+        <p class="not-prose mt-10 text-center text-sm text-muted-foreground">Available for video editing &amp; motion design projects.</p>
       </div>
     </div>
   </TwoColumnLayout>

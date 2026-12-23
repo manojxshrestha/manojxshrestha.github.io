@@ -20,7 +20,17 @@ interface Props {
 const { locale = defaultLocale } = Astro.props;
 
 const resume = resumeData as unknown as Resume;
-const featuredProjects = resume.projects.filter((p) => p.featured).slice(0, 2);
+// Homepage-only Highlights: combine the two HTB paths into a single box
+// (About keeps the two separate full titles from resume.yaml).
+const provingGroundsHighlight = resume.highlights.find((h) => h.text.includes('70+'));
+const homeHighlights = [
+  ...(provingGroundsHighlight ? [provingGroundsHighlight] : []),
+  { text: "Completed HTB Academy's CPTS & CWES job-role path." },
+];
+const selectedWorkNames = ['OpenSwarm', 'SwarmRecon', 'buildLLM'];
+const featuredProjects = selectedWorkNames
+  .map((name) => resume.projects.find((p) => p.name === name))
+  .filter((p): p is NonNullable<typeof p> => Boolean(p));
 const btn =
   'inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
 const card = 'flex h-full flex-col gap-1.5 rounded-xl border border-border bg-card p-4';
@@ -81,9 +91,9 @@ const card = 'flex h-full flex-col gap-1.5 rounded-xl border border-border bg-ca
 
       <section aria-label="Highlights" class="flex flex-col gap-4">
         <Divider>{t(locale, 'home.highlights')}</Divider>
-        <ul class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3" style="list-style:none;padding:0;margin:0">
+        <ul class="grid grid-cols-1 gap-3 min-[769px]:grid-cols-2" style="list-style:none;padding:0;margin:0">
           {
-            resume.highlights.map((h) => (
+            homeHighlights.map((h) => (
               <li class={card}>
                 <p class="text-sm leading-relaxed text-pretty text-foreground">
                   {h.text.split(/(70\+|CPTS|CWES)/g).map((part) =>
@@ -98,7 +108,7 @@ const card = 'flex h-full flex-col gap-1.5 rounded-xl border border-border bg-ca
 
       <section aria-label="Selected work" class="flex flex-col gap-4">
         <Divider>{t(locale, 'home.selectedWork')}</Divider>
-        <ul class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3" style="list-style:none;padding:0;margin:0">
+        <ul class="grid grid-cols-1 gap-3 min-[769px]:grid-cols-2" style="list-style:none;padding:0;margin:0">
           {
             featuredProjects.map((p) => (
               <li class={card}>
