@@ -267,7 +267,7 @@ export default defineConfig({
       cssMinify: 'lightningcss',
       // Enable sourcemap for Sonda bundle analysis
       sourcemap: isAnalyze,
-      chunkSizeWarningLimit: 3000,
+      chunkSizeWarningLimit: 500,
       rollupOptions: {
         output: {
           manualChunks(id) {

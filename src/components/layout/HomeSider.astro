@@ -34,7 +34,8 @@ const prevPost = adjacentPosts.prevPost ? toPostRef(adjacentPosts.prevPost) : nu
 const nextPost = adjacentPosts.nextPost ? toPostRef(adjacentPosts.nextPost) : null;
 ---
 
-<div
+<aside
+  aria-label="Sidebar"
   class={cn(
     'page-home-sider bg-gradient-start dark:bg-[#0f0c1e] shadow-home-sider sticky top-0 tablet:overscroll-none self-start flex flex-col items-stretch tablet:hidden px-2',
     isDrawer ? 'flex-1 min-h-0 overflow-auto' : 'h-screen overflow-auto',
@@ -98,7 +99,7 @@ const nextPost = adjacentPosts.nextPost ? toPostRef(adjacentPosts.nextPost) : nu
   }
 
   <ScrollProgress client:only="react" className="shrink-0 w-full rounded-full pt-4" />
-</div>
+</aside>
 
 <script>
   import { HomeSiderType, HomeSiderSegmentType } from '@constants/enum';

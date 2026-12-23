@@ -14,7 +14,7 @@ import { capitalize } from 'es-toolkit';
         <div>
           <a
             class={cn(
-              'social-link flex-center group relative overflow-hidden rounded-xl px-1.5 py-1 transition-all duration-300 group-hover:scale-105',
+              'social-link flex-center group relative min-h-11 min-w-11 overflow-hidden rounded-xl px-1.5 py-2 transition-all duration-300 group-hover:scale-105',
             )}
             style={color ? `--link-color: ${color}` : ''}
             data-platform={key}
@@ -24,7 +24,8 @@ import { capitalize } from 'es-toolkit';
             data-tooltip-placement="top"
             aria-label={capitalize(key)}
             target="_blank"
-           >
+            rel="noopener noreferrer"
+          >
             <Icon name={icon} class="inline-block size-6" />
             <span class="absolute inset-0 -z-10 -translate-x-full translate-y-full rounded-xl transition-transform duration-300 group-hover:translate-x-0 group-hover:translate-y-0" />
           </a>

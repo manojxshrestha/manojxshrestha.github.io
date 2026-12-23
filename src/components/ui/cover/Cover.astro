@@ -65,19 +65,19 @@ const copyFailedLabel = t(locale, 'common.copyFailed');
           ]}
         >
           <span class="min-w-0 [overflow-wrap:anywhere]">{title}</span>
-          <button
-            type="button"
-            class="cover-copy-link hover:text-primary inline-flex shrink-0 cursor-pointer items-center rounded-full p-1 transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-            aria-label={copyLinkLabel}
-            title={copyLinkLabel}
-            data-copy-label={copyLinkLabel}
-            data-copied-label={copiedLabel}
-            data-copy-failed-label={copyFailedLabel}
-          >
-            <Icon name="ri:link" class={compact ? 'size-7 tablet:size-6' : undefined} aria-hidden="true" />
-            <span class="sr-only" aria-live="polite"></span>
-          </button>
         </h1>
+        <button
+          type="button"
+          class="cover-copy-link hover:text-primary mt-2 inline-flex shrink-0 cursor-pointer items-center rounded-full p-1 transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+          aria-label={copyLinkLabel}
+          title={copyLinkLabel}
+          data-copy-label={copyLinkLabel}
+          data-copied-label={copiedLabel}
+          data-copy-failed-label={copyFailedLabel}
+        >
+          <Icon name="ri:link" class={compact ? 'size-7 tablet:size-6' : undefined} aria-hidden="true" />
+          <span class="sr-only" aria-live="polite"></span>
+        </button>
       ) : data ? (
         <>
           <h1
@@ -136,7 +136,7 @@ const copyFailedLabel = t(locale, 'common.copyFailed');
   >
     <img
       src="/img/site_header_1920.webp"
-      alt="cover"
+      alt=""
       class="h-full w-full object-cover"
       width="2730"
       height="1536"

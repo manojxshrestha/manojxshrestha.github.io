@@ -94,23 +94,25 @@ export function useYouTubePlayer(tracks: YouTubeTrack[]) {
           loadAndPlayRef.current(pendingIndex);
         }
       } else if (type === 'onStateChange' && event) {
-        const YTState = window.YT.PlayerState;
+        const YTState = window.YT?.PlayerState;
+        // YT constants: PLAYING=1, PAUSED=2, BUFFERING=3, ENDED=0, CUED=5.
+        // Fall back to raw codes so a missing/late YT global can't throw.
         switch (event.data) {
           case -1: // UNSTARTED
             break;
-          case YTState.PLAYING:
+          case YTState?.PLAYING ?? 1:
             if (startupTimerRef.current) clearTimeout(startupTimerRef.current);
             setState((s) => ({ ...s, playing: true, loading: false, error: null }));
             timeStore.setDuration(event.target.getDuration());
             break;
-          case YTState.PAUSED:
+          case YTState?.PAUSED ?? 2:
             if (startupTimerRef.current) clearTimeout(startupTimerRef.current);
             setState((s) => ({ ...s, playing: false }));
             break;
-          case YTState.BUFFERING:
+          case YTState?.BUFFERING ?? 3:
             setState((s) => ({ ...s, loading: true }));
             break;
-          case YTState.ENDED: {
+          case YTState?.ENDED ?? 0: {
             const prev = stateRef.current;
             const currentTracks = tracksRef.current;
             if (currentTracks.length === 0) {
@@ -128,7 +130,7 @@ export function useYouTubePlayer(tracks: YouTubeTrack[]) {
             loadAndPlayRef.current(nextIndex);
             break;
           }
-          case YTState.CUED:
+          case YTState?.CUED ?? 5:
             setState((s) => ({ ...s, loading: false }));
             break;
         }
@@ -247,7 +249,18 @@ export function useYouTubePlayer(tracks: YouTubeTrack[]) {
         const hadPendingTrack = pendingTrackIndexRef.current !== null;
         pendingTrackIndexRef.current = null;
         if (hadPendingTrack) setState((s) => ({ ...s, loading: false }));
-        if (stateRef.current.playing) getPlayer()?.pauseVideo?.();
+        // Shared single player: only pause if we are the owner. Pausing an
+        // inactively-owned player would stutter the *new* owner's playback.
+        if (stateRef.current.playing) {
+          try {
+            getPlayer()?.pauseVideo?.();
+          } catch {
+            // Player may be mid-rebuild; ignore.
+          }
+          setState((s) => ({ ...s, playing: false }));
+          return;
+        }
+        // Not playing locally: do not touch the shared player.
       }
     });
   }, [playerId]);

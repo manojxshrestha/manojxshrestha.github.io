@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { fetchAllCollections } from '@/lib/bangumi/api';
 import { SUBJECT_TYPE_KEYS, SUBJECT_TYPE_MAP, type SubjectTypeKey } from '@/lib/bangumi/constants';
 import type { BangumiUserCollection } from '@/types/bangumi';
@@ -24,14 +24,13 @@ export function useBangumiData(userId: string): UseBangumiDataReturn {
   const [data, setData] = useState<BangumiData>(emptyData);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const cancelledRef = useRef(false);
   const [trigger, setTrigger] = useState(0);
 
   const retry = useCallback(() => setTrigger((n) => n + 1), []);
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: trigger forces re-fetch on retry
   useEffect(() => {
-    cancelledRef.current = false;
+    let cancelled = false;
     setIsLoading(true);
     setError(null);
     setData(emptyData);
@@ -45,7 +44,7 @@ export function useBangumiData(userId: string): UseBangumiDataReturn {
           }),
         );
 
-        if (cancelledRef.current) return;
+        if (cancelled) return;
 
         const newData = { ...emptyData };
         for (const [key, items] of results) {
@@ -53,10 +52,10 @@ export function useBangumiData(userId: string): UseBangumiDataReturn {
         }
         setData(newData);
       } catch (err) {
-        if (cancelledRef.current) return;
+        if (cancelled) return;
         setError(err instanceof Error ? err.message : 'Unknown error');
       } finally {
-        if (!cancelledRef.current) {
+        if (!cancelled) {
           setIsLoading(false);
         }
       }
@@ -65,7 +64,7 @@ export function useBangumiData(userId: string): UseBangumiDataReturn {
     load();
 
     return () => {
-      cancelledRef.current = true;
+      cancelled = true;
     };
   }, [userId, trigger]);
 

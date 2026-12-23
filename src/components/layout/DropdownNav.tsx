@@ -35,6 +35,7 @@ const DropdownNavComponent = ({ item, currentPath, className, locale = defaultLo
                 <a
                   key={child.path}
                   href={childUrl}
+                  aria-current={strippedPath === child.path ? 'page' : undefined}
                   target={child.external || isExternal ? '_blank' : undefined}
                   rel={child.external || isExternal ? 'noopener noreferrer' : undefined}
                   className={cn(

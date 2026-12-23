@@ -29,8 +29,15 @@ const { post, siderType, isPostPage } = Astro.props;
 ---
 
 <div class="flex min-h-screen flex-col text-black dark:text-white">
+  <a href="#main-content" class="skip-link sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[100] focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground focus:shadow-lg">
+    Skip to main content
+  </a>
   <Header isPostPage={isPostPage} tocNumbering={post?.data.tocNumbering ?? true} />
-  <main class="relative flex grow flex-col gap-4 tablet:pb-[calc(4.25rem+env(safe-area-inset-bottom))]">
+  <main
+    id="main-content"
+    tabindex="-1"
+    class="relative flex grow flex-col gap-4 outline-none tablet:pb-[calc(4.25rem+env(safe-area-inset-bottom))]"
+  >
     {(<slot />)}
   </main>
   {bgmConfig.enabled && bgmConfig.audio.length > 0 && (

@@ -13,7 +13,7 @@ interface Props {
 
 interface VideoItem {
   src: string;
-  title?: string;
+  title: string;
   poster?: string;
   aspectRatio?: string;
 }
@@ -24,30 +24,86 @@ const title = `${t(locale, 'nav.videos')} | ${seoConfig.title}`;
 
 // Row 1: 2 videos with 4:3 ratio (my films — no on-card title)
 const brandFilms: VideoItem[] = [
-  { src: '/videos/brand-film-4x3.mp4', poster: '/img/posters/brand-film-4x3.webp', aspectRatio: 'aspect-[4/3]' },
-  { src: '/videos/brand-film-useme-4x3.mp4', poster: '/img/posters/brand-film-useme-4x3.webp', aspectRatio: 'aspect-[4/3]' },
+  {
+    src: '/videos/brand-film-4x3.mp4',
+    title: 'Brand film',
+    poster: '/img/posters/brand-film-4x3.webp',
+    aspectRatio: 'aspect-[4/3]',
+  },
+  {
+    src: '/videos/brand-film-useme-4x3.mp4',
+    title: 'Brand film — UseMe',
+    poster: '/img/posters/brand-film-useme-4x3.webp',
+    aspectRatio: 'aspect-[4/3]',
+  },
 ];
 
 // Row 2: 2 videos with 16:9 ratio (short films — no on-card title)
 const wideVideos: VideoItem[] = [
-  { src: '/videos/manifesto-16x9.mp4', poster: '/img/posters/manifesto.webp', aspectRatio: 'aspect-video' },
-  { src: '/videos/profile-16x9.mp4', poster: '/img/posters/profile.webp', aspectRatio: 'aspect-video' },
-  { src: '/videos/HyperVisuals-16x9.mp4', aspectRatio: 'aspect-video' },
-  { src: '/videos/lumera-ad-16x9.mp4', aspectRatio: 'aspect-video' },
+  {
+    src: '/videos/manifesto-16x9.mp4',
+    title: 'Manifesto',
+    poster: '/img/posters/manifesto.webp',
+    aspectRatio: 'aspect-video',
+  },
+  { src: '/videos/profile-16x9.mp4', title: 'Profile', poster: '/img/posters/profile.webp', aspectRatio: 'aspect-video' },
+  {
+    src: '/videos/HyperVisuals-16x9.mp4',
+    title: 'HyperVisuals',
+    poster: '/img/posters/HyperVisuals-16x9.webp',
+    aspectRatio: 'aspect-video',
+  },
+  {
+    src: '/videos/lumera-ad-16x9.mp4',
+    title: 'Lumera ad',
+    poster: '/img/posters/lumera-ad-16x9.webp',
+    aspectRatio: 'aspect-video',
+  },
+  // Poster frames below are generated from the videos themselves (see
+  // scripts/generate-video-posters.mjs) — previously these two had none.
 ];
 
 // Row 3: 6 videos with 3:4 ratio (lyric films) - 3 columns per row (2 rows)
 const portraitVideos: VideoItem[] = [
-  { src: '/videos/01-i-know-it-hurts-3x4.mp4', poster: '/img/posters/01-i-know-it-hurts-3x4.webp', aspectRatio: 'aspect-[3/4]' },
-  { src: '/videos/02-mutuko-3x4.mp4', poster: '/img/posters/02-mutuko-3x4.webp', aspectRatio: 'aspect-[3/4]' },
-  { src: '/videos/03-haan-hum-hain-3x4.mp4', poster: '/img/posters/03-haan-hum-hain-3x4.webp', aspectRatio: 'aspect-[3/4]' },
-  { src: '/videos/04-go-3x4.mp4', poster: '/img/posters/04-go-3x4.webp', aspectRatio: 'aspect-[3/4]' },
-  { src: '/videos/05-love-skyline-3x4.mp4', poster: '/img/posters/05-love-skyline-3x4.webp', aspectRatio: 'aspect-[3/4]' },
-  { src: '/videos/06-trust-3x4.mp4', poster: '/img/posters/06-trust-3x4.webp', aspectRatio: 'aspect-[3/4]' },
+  {
+    src: '/videos/01-i-know-it-hurts-3x4.mp4',
+    title: 'I Know It Hurts',
+    poster: '/img/posters/01-i-know-it-hurts-3x4.webp',
+    aspectRatio: 'aspect-[3/4]',
+  },
+  {
+    src: '/videos/02-mutuko-3x4.mp4',
+    title: 'Mutuko',
+    poster: '/img/posters/02-mutuko-3x4.webp',
+    aspectRatio: 'aspect-[3/4]',
+  },
+  {
+    src: '/videos/03-haan-hum-hain-3x4.mp4',
+    title: 'Haan Hum Hain',
+    poster: '/img/posters/03-haan-hum-hain-3x4.webp',
+    aspectRatio: 'aspect-[3/4]',
+  },
+  { src: '/videos/04-go-3x4.mp4', title: 'Go', poster: '/img/posters/04-go-3x4.webp', aspectRatio: 'aspect-[3/4]' },
+  {
+    src: '/videos/05-love-skyline-3x4.mp4',
+    title: 'Love Skyline',
+    poster: '/img/posters/05-love-skyline-3x4.webp',
+    aspectRatio: 'aspect-[3/4]',
+  },
+  {
+    src: '/videos/06-trust-3x4.mp4',
+    title: 'Trust',
+    poster: '/img/posters/06-trust-3x4.webp',
+    aspectRatio: 'aspect-[3/4]',
+  },
 ];
 ---
 
-<Layout locale={locale} title={title}>
+<Layout
+  locale={locale}
+  title={title}
+  description="Montage films, brand films and lyric videos edited by Manoj Shrestha."
+>
   <TwoColumnLayout>
     <Cover slot="cover" title={t(locale, 'nav.videos')} subtitle={t(locale, 'videos.subtitle')} />
     <HomeSider slot="sider" />
@@ -58,24 +114,36 @@ const portraitVideos: VideoItem[] = [
         {/* Row 1: My Films - 4:3 ratio, 2 columns */}
         <section class="mb-12">
           <h2 class="text-center text-xl font-semibold mb-4">My Montages</h2>
-          <div class="grid gap-6 grid-cols-2">
+          <div class="grid gap-6 grid-cols-2 md:grid-cols-1">
             {brandFilms.map((video) => (
               <article class="group relative bg-gradient-start rounded-xl overflow-hidden shadow-card transition-all duration-300 hover:shadow-xl hover:scale-[1.02]">
                 <div data-video-wrap class={`relative overflow-hidden ${video.aspectRatio}`}>
                   <video
                     src={video.src}
                     poster={video.poster}
-                    preload="metadata"
+                    preload="none"
+                    aria-label={video.title}
                     class="absolute inset-0 m-0 h-full w-full cursor-pointer object-cover transition-transform duration-500 group-hover:scale-105"
                     playsinline
                     disablepictureinpicture
                   />
                   <div class="video-controls">
-                    <button type="button" class="video-playpause-btn" data-playpause aria-label="Play/Pause">
+                    <button
+                      type="button"
+                      class="video-playpause-btn"
+                      data-playpause
+                      data-title={video.title}
+                      aria-label={`Play ${video.title}`}
+                    >
                       <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
                       <svg class="pause-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z" /></svg>
                     </button>
-                    <button type="button" class="video-fullscreen-btn" data-fullscreen aria-label="Fullscreen">
+                    <button
+                      type="button"
+                      class="video-fullscreen-btn"
+                      data-fullscreen
+                      aria-label={`Fullscreen ${video.title}`}
+                    >
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3" /></svg>
                     </button>
                   </div>
@@ -88,24 +156,36 @@ const portraitVideos: VideoItem[] = [
         {/* Row 2: Wide Videos - 16:9 ratio, 2 columns */}
         <section class="mb-12">
           <h2 class="text-center text-xl font-semibold mb-4">Manifesto &amp; Profile</h2>
-          <div class="grid gap-6 grid-cols-2">
+          <div class="grid gap-6 grid-cols-2 md:grid-cols-1">
             {wideVideos.map((video) => (
               <article class="group relative bg-gradient-start rounded-xl overflow-hidden shadow-card ring-1 ring-white/10 transition-all duration-300 hover:shadow-xl hover:scale-[1.02]">
                 <div data-video-wrap class={`relative overflow-hidden ${video.aspectRatio}`}>
                   <video
                     src={video.src}
                     poster={video.poster}
-                    preload="metadata"
+                    preload="none"
+                    aria-label={video.title}
                     class="absolute inset-0 m-0 h-full w-full cursor-pointer object-contain transition-transform duration-500 group-hover:scale-105"
                     playsinline
                     disablepictureinpicture
                   />
                   <div class="video-controls">
-                    <button type="button" class="video-playpause-btn" data-playpause aria-label="Play/Pause">
+                    <button
+                      type="button"
+                      class="video-playpause-btn"
+                      data-playpause
+                      data-title={video.title}
+                      aria-label={`Play ${video.title}`}
+                    >
                       <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
                       <svg class="pause-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z" /></svg>
                     </button>
-                    <button type="button" class="video-fullscreen-btn" data-fullscreen aria-label="Fullscreen">
+                    <button
+                      type="button"
+                      class="video-fullscreen-btn"
+                      data-fullscreen
+                      aria-label={`Fullscreen ${video.title}`}
+                    >
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3" /></svg>
                     </button>
                   </div>
@@ -118,24 +198,36 @@ const portraitVideos: VideoItem[] = [
         {/* Row 3: Lyric Films - 3:4 ratio, 3 columns per row */}
         <section>
           <h2 class="text-center text-xl font-semibold mb-4">Lyric Videos</h2>
-          <div class="grid gap-6 grid-cols-3">
+          <div class="grid gap-6 grid-cols-3 md:grid-cols-2">
             {portraitVideos.map((video) => (
               <article class="group relative bg-gradient-start rounded-xl overflow-hidden shadow-card transition-all duration-300 hover:shadow-xl hover:scale-[1.02]">
                 <div data-video-wrap class={`relative overflow-hidden ${video.aspectRatio}`}>
                   <video
                     src={video.src}
                     poster={video.poster}
-                    preload="metadata"
+                    preload="none"
+                    aria-label={video.title}
                     class="absolute inset-0 m-0 h-full w-full cursor-pointer object-cover transition-transform duration-500 group-hover:scale-105"
                     playsinline
                     disablepictureinpicture
                   />
                   <div class="video-controls">
-                    <button type="button" class="video-playpause-btn" data-playpause aria-label="Play/Pause">
+                    <button
+                      type="button"
+                      class="video-playpause-btn"
+                      data-playpause
+                      data-title={video.title}
+                      aria-label={`Play ${video.title}`}
+                    >
                       <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
                       <svg class="pause-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z" /></svg>
                     </button>
-                    <button type="button" class="video-fullscreen-btn" data-fullscreen aria-label="Fullscreen">
+                    <button
+                      type="button"
+                      class="video-fullscreen-btn"
+                      data-fullscreen
+                      aria-label={`Fullscreen ${video.title}`}
+                    >
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3" /></svg>
                     </button>
                   </div>
@@ -181,8 +273,8 @@ const portraitVideos: VideoItem[] = [
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 1.5rem; /* 24px */
-    height: 1.5rem; /* 24px */
+    width: 2.75rem; /* 44px minimum touch target */
+    height: 2.75rem;
     border-radius: 9999px;
     border: none;
     background: rgba(0, 0, 0, 0.5);
@@ -205,8 +297,8 @@ const portraitVideos: VideoItem[] = [
 
   .video-playpause-btn svg,
   .video-fullscreen-btn svg {
-    width: 0.875rem; /* 14px */
-    height: 0.875rem; /* 14px */
+    width: 1.125rem; /* 18px */
+    height: 1.125rem;
   }
 
   .video-playpause-btn .pause-icon {
@@ -240,12 +332,25 @@ const portraitVideos: VideoItem[] = [
       if (!video) return;
 
       const sync = () => {
-        wrap.dataset.playing = String(!video.paused && !video.ended);
+        const playing = !video.paused && !video.ended;
+        wrap.dataset.playing = String(playing);
+        if (ppBtn) {
+          const videoTitle = ppBtn.dataset.title ?? 'video';
+          ppBtn.setAttribute('aria-label', `${playing ? 'Pause' : 'Play'} ${videoTitle}`);
+        }
+      };
+
+      const pauseSiblings = () => {
+        document.querySelectorAll<HTMLVideoElement>('[data-video-wrap] video').forEach((other) => {
+          if (other !== video && !other.paused) other.pause();
+        });
       };
 
       const togglePlay = () => {
-        if (video.paused) void video.play().catch(() => {});
-        else video.pause();
+        if (video.paused) {
+          pauseSiblings();
+          void video.play().catch(() => {});
+        } else video.pause();
       };
 
       video.addEventListener('click', togglePlay);
@@ -253,7 +358,10 @@ const portraitVideos: VideoItem[] = [
         event.stopPropagation();
         togglePlay();
       });
-      video.addEventListener('play', sync);
+      video.addEventListener('play', () => {
+        pauseSiblings();
+        sync();
+      });
       video.addEventListener('pause', sync);
       video.addEventListener('ended', sync);
       video.addEventListener('loadedmetadata', sync);

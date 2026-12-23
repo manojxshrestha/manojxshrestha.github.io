@@ -12,7 +12,7 @@
 import Popover from '@components/ui/popover';
 import { Icon } from '@iconify/react';
 import { cn } from '@lib/utils';
-import { memo, useCallback, useSyncExternalStore } from 'react';
+import { memo, useCallback, useState, useSyncExternalStore } from 'react';
 import { getAlternateUrl, getLocaleFromUrl, localeEntries } from '@/i18n';
 
 /** Subscribe to pathname changes via Astro's `astro:page-load` event. */
@@ -36,6 +36,7 @@ interface LanguageSwitcherProps {
 }
 
 const LanguageSwitcherComponent = ({ locale: _ssrLocale, className }: LanguageSwitcherProps) => {
+  const [isOpen, setIsOpen] = useState(false);
   const currentPath = useSyncExternalStore(subscribePathname, getPathname, getServerPathname);
 
   // Derive locale from live URL so it stays in sync after View Transition navigations
@@ -54,6 +55,7 @@ const LanguageSwitcherComponent = ({ locale: _ssrLocale, className }: LanguageSw
             <a
               key={entry.code}
               href={targetUrl}
+              aria-current={isActive ? 'true' : undefined}
               className={cn(
                 'group px-4 py-2 text-sm outline-hidden transition-colors duration-300 hover:bg-gradient-shoka-button',
                 {
@@ -81,11 +83,12 @@ const LanguageSwitcherComponent = ({ locale: _ssrLocale, className }: LanguageSw
   }
 
   return (
-    <Popover placement="bottom-end" trigger="hover" render={renderDropdownContent}>
+    <Popover open={isOpen} onOpenChange={setIsOpen} placement="bottom-end" trigger="hover" render={renderDropdownContent}>
       <button
         type="button"
         className={cn('cursor-pointer transition duration-300 hover:scale-110', className)}
         aria-label={`Language: ${currentLabel}`}
+        aria-expanded={isOpen}
         aria-haspopup="true"
       >
         <Icon icon="ri:translate" className="size-8" />

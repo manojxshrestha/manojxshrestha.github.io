@@ -125,7 +125,7 @@ export function InfographicToolbar({ preElement }: InfographicToolbarProps) {
   }, [isSourceView, preElement]);
 
   return (
-    <MacToolbar language="infographic" onFullscreen={handleFullscreen}>
+    <MacToolbar language="infographic">
       <button
         type="button"
         onClick={handleFullscreen}

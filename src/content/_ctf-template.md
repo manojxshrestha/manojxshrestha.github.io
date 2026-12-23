@@ -2,7 +2,7 @@
 title: "[Challenge Name]"
 description: "Writeup for [Challenge Name] from [CTF Event Name]."
 date: 2026-10-30 14:00:00
-cover: "/img/cover/writeups-mobile.webp"
+cover: "/img/cover/Web Security.webp"
 categories:
   - [Writeups, "[CTF Event Name]"]
 tags:

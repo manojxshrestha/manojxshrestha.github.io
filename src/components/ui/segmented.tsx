@@ -50,7 +50,7 @@ export const Segmented = <T extends string | number = string | number>({
             className={cn(
               'relative isolate flex-center cursor-pointer px-3 py-1 transition-[color,opacity] duration-150 first:rounded-l-xs last:rounded-r-xs motion-reduce:transition-none',
               { 'text-primary-foreground': selected },
-              { 'opacity-50': !selected },
+              { 'text-muted-foreground': !selected },
               itemClass,
             )}
             onClick={() => setSelectedValue(value)}

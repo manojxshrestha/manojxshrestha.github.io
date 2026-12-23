@@ -71,7 +71,6 @@ export function CodeBlockToolbar({ preElement, enableCopy = true, enableFullscre
         title={info.title}
         url={info.url}
         linkText={info.linkText}
-        onFullscreen={enableFullscreen ? handleFullscreen : undefined}
       >
         {collapsible && (
           <button

@@ -33,7 +33,11 @@ export function useCopyToClipboard() {
       if (!navigator.clipboard?.writeText) throw new Error('Clipboard API unavailable');
       await navigator.clipboard.writeText(text);
     } catch {
-      if (mountedRef.current && attempt === attemptRef.current) setFailed(true);
+      if (!mountedRef.current || attempt !== attemptRef.current) return;
+      setFailed(true);
+      timeoutRef.current = setTimeout(() => {
+        if (mountedRef.current && attempt === attemptRef.current) setFailed(false);
+      }, FEEDBACK_DURATION);
       return;
     }
 

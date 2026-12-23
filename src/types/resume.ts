@@ -48,6 +48,6 @@ export interface Resume {
   }[];
   playbook: { url: string; points: string[] };
   achievements: { rank: string; event: string; year?: string; href?: string; note?: string }[];
-  community: { role: string; org: string; detail: string }[];
-  now: { updated: string; items: { label: string; text: string }[] };
+  community: { role: string; org: string; detail: string; href?: string }[];
+  now?: { updated: string; items: { label: string; text: string }[] };
 }

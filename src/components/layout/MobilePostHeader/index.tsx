@@ -96,7 +96,7 @@ export function MobilePostHeader({
                   trigger={
                     <button
                       type="button"
-                      className="flex min-h-10 w-[calc(100vw-12rem)] items-center gap-2.5 rounded-full bg-foreground/10 py-1 pr-3 pl-12 backdrop-blur-sm transition-colors hover:bg-foreground/20"
+                      className="flex min-h-10 w-[min(100vw-12rem,20rem)] items-center gap-2.5 rounded-full bg-foreground/10 py-1 pr-3 pl-12 backdrop-blur-sm transition-colors hover:bg-foreground/20"
                       aria-label={t('toc.expand')}
                     >
                       <div className="overflow-hidden">

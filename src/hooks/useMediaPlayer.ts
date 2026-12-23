@@ -94,34 +94,29 @@ export function useMediaPlayer<T>({ tracks, getUrl, getElement }: UseMediaPlayer
     loadAndPlayRef.current = loadAndPlay;
   }, [state, loadAndPlay]);
 
-  // Poll for the media element becoming available (handles video ref timing).
+  // Resolve the media element (handles video ref timing).
   // Once resolved, setBoundElement triggers the event-binding effect below.
   useEffect(() => {
-    const el = getElementRef.current();
-    if (el) {
+    let interval: ReturnType<typeof setInterval> | undefined;
+
+    const tryBind = () => {
+      const el = getElementRef.current();
+      if (!el) return false;
       setBoundElement(el);
-      return;
-    }
-    // Element not yet available — poll until it is (e.g. video ref after first render)
-    let unmounted = false;
-    let attempts = 0;
-    const MAX_ATTEMPTS = 100; // 5 seconds at 50ms intervals
-    const id = setInterval(() => {
-      if (unmounted) {
-        clearInterval(id);
-        return;
-      }
-      const resolved = getElementRef.current();
-      if (resolved) {
-        setBoundElement(resolved);
-        clearInterval(id);
-      } else if (++attempts >= MAX_ATTEMPTS) {
-        clearInterval(id);
-      }
+      return true;
+    };
+
+    if (tryBind()) return;
+
+    // Element not yet available — poll until it is (e.g. video ref after
+    // first render). No arbitrary give-up: a slow first paint or lazy
+    // mount must not permanently disable bindings.
+    interval = setInterval(() => {
+      if (tryBind() && interval) clearInterval(interval);
     }, 50);
+
     return () => {
-      unmounted = true;
-      clearInterval(id);
+      if (interval) clearInterval(interval);
     };
   }, []);
 
@@ -147,7 +142,14 @@ export function useMediaPlayer<T>({ tracks, getUrl, getElement }: UseMediaPlayer
       if (prev.mode === 'loop') {
         nextIndex = prev.currentIndex;
       } else if (prev.mode === 'random') {
-        nextIndex = currentTracks.length > 1 ? Math.floor(Math.random() * currentTracks.length) : 0;
+        nextIndex =
+          currentTracks.length > 1
+            ? (() => {
+                let pick = Math.floor(Math.random() * (currentTracks.length - 1));
+                if (pick >= prev.currentIndex) pick++;
+                return pick;
+              })()
+            : 0;
       } else {
         nextIndex = prev.currentIndex + 1 >= currentTracks.length ? 0 : prev.currentIndex + 1;
       }
@@ -213,29 +215,36 @@ export function useMediaPlayer<T>({ tracks, getUrl, getElement }: UseMediaPlayer
     else play();
   }, [state.playing, pause, play]);
 
+  const randomDistinctIndex = useCallback((length: number, exclude: number) => {
+    if (length <= 1) return 0;
+    let pick = Math.floor(Math.random() * (length - 1));
+    if (pick >= exclude) pick++;
+    return pick;
+  }, []);
+
   const nextTrack = useCallback(() => {
     const currentTracks = tracksRef.current;
     if (currentTracks.length === 0) return;
     let next: number;
     if (state.mode === 'random') {
-      next = currentTracks.length > 1 ? Math.floor(Math.random() * currentTracks.length) : 0;
+      next = randomDistinctIndex(currentTracks.length, state.currentIndex);
     } else {
       next = (state.currentIndex + 1) % currentTracks.length;
     }
     loadAndPlay(next);
-  }, [state.mode, state.currentIndex, loadAndPlay]);
+  }, [state.mode, state.currentIndex, loadAndPlay, randomDistinctIndex]);
 
   const prevTrack = useCallback(() => {
     const currentTracks = tracksRef.current;
     if (currentTracks.length === 0) return;
     let prev: number;
     if (state.mode === 'random') {
-      prev = currentTracks.length > 1 ? Math.floor(Math.random() * currentTracks.length) : 0;
+      prev = randomDistinctIndex(currentTracks.length, state.currentIndex);
     } else {
       prev = state.currentIndex - 1 < 0 ? currentTracks.length - 1 : state.currentIndex - 1;
     }
     loadAndPlay(prev);
-  }, [state.mode, state.currentIndex, loadAndPlay]);
+  }, [state.mode, state.currentIndex, loadAndPlay, randomDistinctIndex]);
 
   const seek = useCallback(
     (time: number) => {

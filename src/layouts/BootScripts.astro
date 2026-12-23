@@ -22,12 +22,20 @@ import {
   // 主题系统 - 立即执行以防止 FOUC（无样式内容闪烁）
   // 优先级：1. 用户手动选择 > 2. 系统偏好
   (function() {
+    function storedTheme() {
+      try {
+        return localStorage.theme;
+      } catch {
+        return undefined;
+      }
+    }
     function getTheme() {
       // 用户明确选择了主题
-      if (localStorage.theme === 'dark') return 'dark';
-      if (localStorage.theme === 'light') return 'light';
-      // 未设置，默认使用暗色主题
-      return 'dark';
+      var stored = storedTheme();
+      if (stored === 'dark') return 'dark';
+      if (stored === 'light') return 'light';
+      // 未设置时跟随系统偏好（原实现无条件返回 dark，系统偏好与监听器均为死代码）
+      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     }
 
     function applyTheme(theme) {
@@ -42,7 +50,8 @@ import {
     // 监听系统主题偏好变化
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function() {
       // 仅当用户未明确选择主题时自动切换
-      if (!('theme' in localStorage)) {
+      var stored = storedTheme();
+      if (stored !== 'dark' && stored !== 'light') {
         applyTheme(getTheme());
       }
     });

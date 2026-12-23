@@ -86,7 +86,7 @@ export function MermaidToolbar({ preElement }: MermaidToolbarProps) {
   if (!isProcessed) return null;
 
   return (
-    <MacToolbar language="mermaid" onFullscreen={handleFullscreen}>
+    <MacToolbar language="mermaid">
       <button
         type="button"
         onClick={handleFullscreen}

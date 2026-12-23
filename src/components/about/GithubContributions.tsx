@@ -35,11 +35,12 @@ async function fetchContributions(username: string, signal: AbortSignal, retry: 
 }
 
 function formatDate(dateStr: string): string {
+  // Parse YYYY-MM-DD as a local date, not UTC — `new Date('2026-01-01')`
+  // is UTC midnight and renders as Dec 31 in Americas timezones.
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr);
   try {
-    return new Date(dateStr).toLocaleDateString('en-US', {
-      month: 'short',
-      day: 'numeric',
-    });
+    const date = match ? new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3])) : new Date(dateStr);
+    return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
   } catch {
     return dateStr;
   }

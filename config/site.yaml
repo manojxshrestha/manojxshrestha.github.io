@@ -228,16 +228,10 @@ social:
 # If unset, the 21 built-in default covers are used (/img/cover/1~21.webp)
 # =============================================================================
 defaultCoverList:
-  - /img/cover/1.webp
-  - /img/cover/2.webp
-  - /img/cover/3.webp
-  - /img/cover/4.webp
-  - /img/cover/5.webp
-  - /img/cover/6.webp
-  - /img/cover/7.webp
-  - /img/cover/8.webp
-  - /img/cover/9.webp
-  - /img/cover/10.webp
+  - /img/cover/Web Security.webp
+  - /img/cover/Active Directory.webp
+  - /img/cover/Bug Bounty.webp
+  - /img/cover/Penetration Testing.webp
 # =============================================================================
 # Content Processing Options
 # Content processing options - control post rendering and interaction

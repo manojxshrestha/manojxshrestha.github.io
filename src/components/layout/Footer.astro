@@ -27,7 +27,7 @@ const locale = getLocaleFromUrl(Astro.url.pathname);
       {umamiSiteStatsConfig && (
         <>
           <div class="bg-muted-foreground/30 h-4 w-px"></div>
-          <div class="flex items-center gap-2 opacity-75 transition-opacity duration-300 hover:opacity-100" title={t(locale, 'stats.pageviews')}>
+          <div class="flex items-center gap-2" title={t(locale, 'stats.pageviews')}>
             <Icon name="ri:eye-line" class="h-4 w-4" />
             <span class="font-medium"><UmamiPVSpan client:visible statsConfig={umamiSiteStatsConfig} /></span>
             <span class="text-xs">{t(locale, 'stats.pageviews')}</span>
@@ -38,31 +38,32 @@ const locale = getLocaleFromUrl(Astro.url.pathname);
     </div>
 
     <div class="text-muted-foreground flex items-center gap-0.5 text-sm">
-      <span class="opacity-75">©</span>
-      <span class="author font-medium opacity-75 ml-1" itemprop="copyrightHolder">
+      <span>©</span>
+      <span class="author font-medium ml-1" itemprop="copyrightHolder">
         {siteConfig.name}
       </span>
     </div>
 
     <!-- ICP Filing -->
     {icpConfig && (
-      <div class="text-muted-foreground/80 text-xs">
+      <div class="text-muted-foreground text-xs">
         {icpConfig.link ? (
           <a href={icpConfig.link} target="_blank" rel="noopener noreferrer" class="footer-link font-medium">
             {icpConfig.text}
           </a>
         ) : (
-          <span class="opacity-75">{icpConfig.text}</span>
+          <span>{icpConfig.text}</span>
         )}
       </div>
     )}
 
     <!-- Powered By -->
-    <div class="text-muted-foreground/80 flex items-center gap-2 text-xs">
-      <span class="opacity-75">Powered by theme</span>
+    <div class="text-muted-foreground flex items-center gap-2 text-xs">
+      <span>Powered by theme</span>
       <a
         href="https://github.com/cosZone/astro-koharu"
         target="_blank"
+        rel="noopener noreferrer"
         class="footer-link font-medium transition-all duration-300"
       >
         astro-koharu
@@ -73,7 +74,6 @@ const locale = getLocaleFromUrl(Astro.url.pathname);
 
 <style>
   .footer-link {
-    opacity: 0.75;
     position: relative;
   }
 

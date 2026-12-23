@@ -44,6 +44,7 @@ function ButtonLink({ url, label, isActive, children, external }: ButtonLinkProp
     <a
       href={url}
       aria-label={label}
+      aria-current={isActive ? 'page' : undefined}
       data-astro-prefetch={external ? false : 'hover'}
       target={external ? '_blank' : undefined}
       rel={external ? 'noopener noreferrer' : undefined}
@@ -92,21 +93,29 @@ const Navigator = memo(function Navigator({ currentPath, locale = defaultLocale 
       // Ensure header is visible
       siteHeader?.classList.remove('-translate-y-full');
       mobileMenuContainer?.classList.remove('-translate-y-full');
+      if (siteHeader) siteHeader.inert = false;
+      if (mobileMenuContainer) mobileMenuContainer.inert = false;
       return;
     }
 
-    // Normal behavior: hide on scroll down, show on scroll up
+    // Normal behavior: hide on scroll down, show on scroll up.
+    // Pair the transform with `inert` so a visually hidden header is also
+    // removed from keyboard tab order and the accessibility tree.
     if (direction === 'down') {
       siteHeader?.classList.add('-translate-y-full');
       mobileMenuContainer?.classList.add('-translate-y-full');
+      if (siteHeader) siteHeader.inert = true;
+      if (mobileMenuContainer) mobileMenuContainer.inert = true;
     } else if (direction === 'up') {
       siteHeader?.classList.remove('-translate-y-full');
       mobileMenuContainer?.classList.remove('-translate-y-full');
+      if (siteHeader) siteHeader.inert = false;
+      if (mobileMenuContainer) mobileMenuContainer.inert = false;
     }
   }, [direction, isPostPageMobile]);
 
   return (
-    <div className="flex grow tablet:grow-0 items-center justify-center">
+    <nav aria-label="Primary" className="flex grow tablet:grow-0 items-center justify-center">
       {/* Desktop navigation - centered */}
       <div className="flex tablet:hidden items-center gap-4">
         {filteredRouters.map((item) => {
@@ -138,7 +147,7 @@ const Navigator = memo(function Navigator({ currentPath, locale = defaultLocale 
         </div>
         <ThemeToggle />
       </div>
-    </div>
+    </nav>
   );
 });
 

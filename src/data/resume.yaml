@@ -163,6 +163,7 @@ certifications:
   - { title: OffSec Proving Grounds Practice, issuer: OffSec, status: completed, note: 'Solved 70+ Windows and Linux machines, focusing on privilege escalation, Active Directory, and post-exploitation.', bullet: 'OffSec Proving Grounds: Solved 70+ Windows and Linux machines, focusing on privilege escalation, Active Directory, and post-exploitation.' }
   - { title: Penetration Tester (CPTS) Job-Role Path, issuer: Hack The Box Academy, status: completed, bullet: 'Hack The Box Academy: Completed the Penetration Tester (CPTS) and Web Penetration Tester (CWES) job-role paths.' }
   - { title: Web Penetration Tester (CWES) Job-Role Path, issuer: Hack The Box Academy, status: completed, bullet: '' }
+  - { title: VulnCorp CTF, issuer: INE Security, status: completed, note: 'Completed in 3h 16m — 2700 points. Multi-service web application security assessment (OWASP Top 10) with Docker-orchestrated Node.js/Python AI SaaS target; flags via leaked git secrets, SQL injection + password hash cracking, and SSRF to cloud metadata.', bullet: 'INE Security VulnCorp CTF: Completed in 3h 16m for 2700 points — realistic multi-service web app assessment covering git-secret leakage, SQLi/hash cracking, and SSRF to cloud metadata.' }
   - { title: PNPT Preparation, issuer: TCM Security, note: 'In progress', status: preparation }
   - { title: eCPPTv3 Preparation, issuer: eLearnSecurity, note: 'In progress', status: preparation }
   - { title: OSCP Preparation, issuer: OffSec, note: 'In progress', status: preparation }

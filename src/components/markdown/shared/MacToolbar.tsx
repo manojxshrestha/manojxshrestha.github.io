@@ -15,8 +15,6 @@ interface MacToolbarProps {
   className?: string;
   children?: React.ReactNode;
   onClose?: () => void;
-  /** @deprecated Traffic lights removed; prop kept for API compatibility */
-  onFullscreen?: () => void;
 }
 
 export function MacToolbar({ language, title, url, linkText, className, children, onClose }: MacToolbarProps) {

@@ -77,11 +77,25 @@ function loadReadIds(): void {
     if (stored) {
       const ids = JSON.parse(stored) as string[];
       readAnnouncementIds.set(new Set(ids));
-      localStorage.setItem(STORAGE_KEY, stored);
-      localStorage.removeItem(LEGACY_STORAGE_KEY);
+      try {
+        localStorage.setItem(STORAGE_KEY, stored);
+        localStorage.removeItem(LEGACY_STORAGE_KEY);
+      } catch {
+        // Migration write may fail if storage is unavailable; state is already loaded.
+      }
     }
   } catch (e) {
     console.warn('[Announcement] Failed to parse stored read IDs', e);
+  }
+}
+
+function persistReadIds(ids: Set<string>): void {
+  try {
+    if (typeof localStorage !== 'undefined') {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...ids]));
+    }
+  } catch {
+    // Storage may be unavailable (privacy mode / quota).
   }
 }
 
@@ -104,10 +118,7 @@ export function markAsRead(id: string): void {
   const updated = new Set(current);
   updated.add(id);
   readAnnouncementIds.set(updated);
-
-  if (typeof localStorage !== 'undefined') {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify([...updated]));
-  }
+  persistReadIds(updated);
 }
 
 /**
@@ -136,8 +147,5 @@ export function markAllAsRead(): void {
   }
 
   readAnnouncementIds.set(updated);
-
-  if (typeof localStorage !== 'undefined') {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify([...updated]));
-  }
+  persistReadIds(updated);
 }

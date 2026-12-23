@@ -1,5 +1,5 @@
 ---
-import Carousel from '@components/about/Carousel.astro';
+import CardGrid from '@components/about/CardGrid.astro';
 import CertMarquee from '@components/about/CertMarquee.astro';
 import ExperienceTimeline from '@components/about/ExperienceTimeline.astro';
 import GithubContributions from '@components/about/GithubContributions.tsx';
@@ -47,7 +47,10 @@ const skillGroups = resume.skills.map((g) => ({
 const card = 'flex h-full flex-col gap-1.5 rounded-xl border border-border bg-card p-4';
 ---
 
-<Layout title={`About | ${seoConfig.title}`}>
+<Layout
+  title={`About | ${seoConfig.title}`}
+  description="Manoj Shrestha — Junior Penetration Tester and Security Researcher in Kathmandu, Nepal. Experience, projects, skills, achievements and training."
+>
   <TwoColumnLayout>
     <Cover slot="cover" title="About Me" />
     <HomeSider slot="sider" />
@@ -80,7 +83,7 @@ const card = 'flex h-full flex-col gap-1.5 rounded-xl border border-border bg-ca
 
       <section class="flex flex-col gap-4">
         <SectionHeading title="Selected projects" />
-        <ul class="grid grid-cols-2 gap-3 md:grid-cols-1">
+        <ul class="grid grid-cols-1 gap-3 sm:grid-cols-2">
           {
             featured.map((p) => (
               <li class="flex flex-col gap-2 rounded-xl border border-border bg-card p-4">
@@ -107,7 +110,7 @@ const card = 'flex h-full flex-col gap-1.5 rounded-xl border border-border bg-ca
 
       <section class="flex flex-col gap-4">
         <SectionHeading title="Achievements" />
-        <Carousel label="Achievements and community">
+        <CardGrid label="Achievements and community">
           {
             achievements.map((a) => (
               <li class={card}>
@@ -131,7 +134,7 @@ const card = 'flex h-full flex-col gap-1.5 rounded-xl border border-border bg-ca
               </li>
             ))
           }
-        </Carousel>
+        </CardGrid>
       </section>
 
       <section class="flex flex-col gap-4">

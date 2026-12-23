@@ -87,15 +87,31 @@ function applyGeneralPreferences(): void {
   root.classList.toggle('wave-off', !waveEnabled.get());
 }
 
+function storageGet(key: string): string | null {
+  try {
+    return typeof localStorage !== 'undefined' ? localStorage.getItem(key) : null;
+  } catch {
+    return null;
+  }
+}
+
 function persist(key: string, value: string): void {
-  if (typeof localStorage !== 'undefined') {
-    localStorage.setItem(key, value);
+  try {
+    if (typeof localStorage !== 'undefined') {
+      localStorage.setItem(key, value);
+    }
+  } catch {
+    // Storage may be unavailable (privacy mode / quota / framed contexts).
   }
 }
 
 function removePersisted(key: string): void {
-  if (typeof localStorage !== 'undefined') {
-    localStorage.removeItem(key);
+  try {
+    if (typeof localStorage !== 'undefined') {
+      localStorage.removeItem(key);
+    }
+  } catch {
+    // Ignore — storage unavailable.
   }
 }
 
@@ -135,7 +151,7 @@ export function setLineHeight(multiple: number): void {
 export function setMeasure(ch: number | null): void {
   if (ch === null) {
     readerMeasure.set(null);
-    if (typeof localStorage !== 'undefined') localStorage.removeItem(STORAGE_KEYS.measure);
+    removePersisted(STORAGE_KEYS.measure);
     applyReaderPreferences();
     return;
   }
@@ -190,17 +206,17 @@ export function setWaveEnabled(enabled: boolean): void {
 // Initialization
 
 function readPositiveNumber(key: string, fallback: number): number {
-  const stored = Number.parseFloat(localStorage.getItem(key) ?? '');
+  const stored = Number.parseFloat(storageGet(key) ?? '');
   return Number.isFinite(stored) && stored > 0 ? stored : fallback;
 }
 
 function readOptionalPositiveNumber(key: string): number | null {
-  const stored = Number.parseFloat(localStorage.getItem(key) ?? '');
+  const stored = Number.parseFloat(storageGet(key) ?? '');
   return Number.isFinite(stored) && stored > 0 ? stored : null;
 }
 
 function readBoolean(key: string, fallback: boolean): boolean {
-  const stored = localStorage.getItem(key);
+  const stored = storageGet(key);
   return stored === null ? fallback : stored === 'true';
 }
 
@@ -210,11 +226,11 @@ function readBoolean(key: string, fallback: boolean): boolean {
 export function initSettings(): void {
   if (typeof window === 'undefined') return;
 
-  const storedFontFamily = localStorage.getItem(STORAGE_KEYS.fontFamily)?.trim();
+  const storedFontFamily = storageGet(STORAGE_KEYS.fontFamily)?.trim();
   const fontFamily = storedFontFamily ? storedFontFamily.slice(0, READER_FONT_FAMILY_MAX_LENGTH) : null;
   readerFontFamily.set(fontFamily);
 
-  const storedPreset = localStorage.getItem(STORAGE_KEYS.fontPreset);
+  const storedPreset = storageGet(STORAGE_KEYS.fontPreset);
   if (storedPreset && FONT_PRESETS.includes(storedPreset as FontPreset)) {
     readerFontPreset.set(storedPreset as FontPreset);
     if (storedPreset === 'wenkai' && !fontFamily) loadWenkaiFont();
